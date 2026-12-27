@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500;1,6..96,700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
-/* ♭ ♮ ♯ 𝄪 𝄫 only (Noto Music, OFL): CJK fonts set these far too wide */
-@font-face{font-family:"Acc";src:url(data:font/woff2;base64,d09GMgABAAAAAAPUAA0AAAAAByAAAAODAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGx4cOgZgAIEAEQgKhAyDKAsQAAE2AiQDHAQgBYQsByAbyQXIBAL+Pfufkybd3mSNrOjqggum9T7KX6K/xPzP5fQOw/l8bMGUbla/X9vGtjEHJp7lc9K9CBILWFqGVxe0d6EBAahkcnvEwNCEHRsyjNc0Xb4GWmhUsPCChUMCm+grgaUN9M39IQ+6EQ4uoLcc6LVflurE2SggnSq5Kfu4v4rYQ53ow0hYJPZNw+CPhqenh8Vj6KapGP8HQDHEmUTkIaVKL4BDOjYgsHAOdwwFPApeakHFyMEcDYMy7Ry6TQhRkWHzDhhDvF6GoZxWKMiU6FuREUi+Iu9aevUiwzTNz9+/YI6lAmGaxMQYQZHRDBjcRDkebYGyixLHcF8qsMhyTJRNzpRLMlR1b5QcOR+lRO7VpEe1017m6MdK7NffnOi67dGMyy4Tx9yqnnpz6k5ZFXZFwyHsuESDaBYaLqExzADDDKAKOy5vEC5hR2tfDKrQTrstYaQKjaNv8QuNYhq3arjOf6jkpR4FcLHUMnHmoRLXo+/qRfbuu+4Tx4R/bvfzl71wWV7jYiO1yzknDlTrbaW64++BtupP7sjuu6zrnGvvis68OCb2m3k+b0/LeevsgsTcV/1PHB3MPIp9lWf9uPjTUzkP9cU8mfOguhB1lraiPZRzf1/ckzkP/bhyduHZfbFn8VllwgnxCRfEVTudzdFaXGyFtdPpbIw+NyHmnqhmp7M+ak90XHlsvZP31w/LfWD93CuzTnyrSF8I55w4UK3PpG3/WHbfIY1zucKlW2468zF/Zn1p7DezZ3UfJGGNvvKPS/fGdPxmi7F8h5J80vbCj/7Rb35uqvjvpP/aFcNqnL1T6sHfwPJj/jvpv28UA/cb9yIkN3uEDKKcOpEokoPkKvEmC1gawafk0n2bBmjupvptLIceeRsvv1hUaQSJIl0jES0iNRZaeEsjU8DdAQX3nWewxkoeTRDN3YdVQoTwEaSNaqq5xgUCrOEjpIqrCMImFu4lwArVTDPEBFN4CeFlknCt4QKVzLF0PMwm+wngZIlAuRAvHnTqqKKGGhpoZznvDfEvYG0ZQ1M4oBMCKt1ijSD7+wRK2KrDWttVCjqv86b0AZj1DjPNNMO0kzskNRKktB8vPg7ZHVzZN2ZVv9ZQRx06dlZZQu/VOEMAL+ss0Uy70l7ChFjdSQyubOjewwrF1L4Lc4AqFvBiUI1nNPOu5YJUYxCEpX8XzSwzL6cOAwA=) format("woff2");size-adjust:150%;ascent-override:70%;descent-override:20%;unicode-range:U+266D-266F,U+1D12A-1D12B}
+/* ♭ ♮ ♯ 𝄪 𝄫 only, re-seated on the baseline from Noto Music (SIL OFL): CJK fonts set these far too wide */
+@font-face{font-family:"Acc";src:url(data:font/woff2;base64,d09GMgABAAAAAAN8AAsAAAAABjgAAAMuAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAgQARCAqEEIMvATYCJAMcCxAABCAFgzoHIBsGBQAehXHDXSLvwOTKFhM6eKA8vzeTfCWf9qJdwbd2bZ54hnu1pgE26mTwWSWKFXPvaRvYP5yJcpWqhLT7pYlnmkDcZRKYb/qbrw0Kn0BtAMqydC2dYu/CCBNbCzxe1uWL8JPY152Wfg55T706n4EqU8V8rECapJEUdZJHdMVJKSJUJN2lWX3VbqoS5wmuRTlqsQblKL9BAEhveRMIVgJUQAHCpVCBelkEEC6LBtTLES2FNSoCSfAaZikAGRJYPrxYQtlZ2AOQLgWAAgRrFgIiL/JYSMSD2PlxpLBCICzFCQAbAByznYltwFUAQAVAAhKJRKCoqpODreqvRvtpWjcH1b6Ng5X9JF2e081PmP44v+32096Gc5f8Vq0TM05qpuPeg1RNtLXSaZe2nFIuqoSOITpVBgAV0VYpF4bzAJoZZzXTadCEbt4nZuzVBpvpJ3TzKcHUTOeZvke/2eufzn7cbKPLe7o5RmkguB1vePSsuN22zblDpsh/ji43Vt1cFZrRO4PMo+DoN38LYkvTU6OSS+Ybq2b1uR/V4vL5ytOnLmEBbh6TxlEpmRr192jc+Njvcz8uXxCyjJ5zVefBXZ6E3653fhx2yzxo7urZw2bfDrtU7/o4/Hbn4VujV9e7rKbtqQ7aGBhy0L9uoamL920/339af9PCdp5nQ3z+ehgXmgyeJZ5+f/0MJqwPrHmRW5XeJT3yze7UmOc3mpJj1rOfWtEneh7o1Z2aqr+hRZnu5j6kAAQghfWoxE+Wbk7532ydlE8Ab3NvfgX4aBArSOhlaacEk8IaCYCADylLYwShlfGJrchGGrlGBdGZVrIX0oUY7kjmN9KADUmyAAjQZEtfWYRqBywHmxQE+yMljhyHFR+sgrTC6B+2xtUdyUwgfSjxxYFITCIcFoeDWIsFiCkkIWKOQ78ClER0KVIMcQJRFZOkhNBmMkWAFFN+GCj0ZvpkVUJISUkwveOAAImaoR/eCl9dFAV8QfTSDy/CUiCivDxwWwFOAOiDcBgsFk+nikR9uA0MVhUhgRcNCI+7oEprBlun197zgwSKAwlJMAjgxYC4iGlmZCwLAJbVUgkAAA==) format("woff2");unicode-range:U+266D-266F,U+1D12A-1D12B}
 /* Layout: one-row lacquer top bar → focused control panel → full-length neck → fixed bottom tab bar; choices open in slide-up sheets */
 :root{
   color-scheme:dark;
@@ -138,15 +138,10 @@ div.dot{cursor:default}
 .msg{font-weight:700;color:var(--gold-hi);margin:0}
 .ghostbtn{all:unset;cursor:pointer;padding:8px 16px;border-radius:999px;border:1px solid var(--gold-lo);color:var(--gold-hi);font-size:14px;font-weight:700}
 .goldbtn{all:unset;cursor:pointer;padding:8px 18px;border-radius:999px;background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#1a1306;font-size:14px;font-weight:700}
-.learn{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.learn .card p,.learn .card li{color:var(--muted);font-size:14px;margin:0}
-.learn .card ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
-.learn .card b{color:var(--text)}
 .tbl{overflow-x:auto}
-.tbl table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
-.tbl th,.tbl td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
 .tbl th{color:var(--gold);font-weight:700;font-size:12px}
-.src a{color:var(--gold-hi)}
 .hint{font-size:12.5px;color:var(--faint);margin:0}
 
 /* ---------- neck ---------- */
@@ -174,7 +169,25 @@ nav.bottom .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:
 .nb[aria-selected="true"]{color:var(--gold-hi)}
 .nb[aria-selected="true"]::before{content:"";position:absolute;top:0;width:26px;height:2px;border-radius:2px;background:var(--gold)}
 
+/* ---------- theory chapters ---------- */
+.chaps{display:flex;flex-direction:column;gap:8px}
+@media (min-width:900px){.chaps{display:block;columns:2;column-gap:10px}.chap{break-inside:avoid;margin-bottom:10px}}
+.chap{background:var(--lacquer);border:1px solid var(--line);border-radius:16px;overflow:hidden}.chap.on{border-color:var(--gold-lo)}
+.chap>button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px}
+.chap>button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:-2px;border-radius:16px}
+.chap i{font-style:normal;font-weight:900;font-size:15px;color:var(--gold);width:20px;text-align:center;font-variant-numeric:tabular-nums}
+.chap>button span{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}.chap>button b{font-size:16px}.chap>button small{font-size:12.5px;color:var(--muted)}
+.chap>button svg{width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:2.2;transition:transform .2s}.chap.on>button svg{transform:rotate(180deg)}
+.cb{padding:2px 14px 16px;display:flex;flex-direction:column;gap:12px;font-size:14.5px;color:var(--muted)}
+.cb p{margin:0}.cb b{color:var(--text)}.cb ul{margin:0;padding-left:19px;display:flex;flex-direction:column;gap:6px}.cb a{color:var(--gold-hi)}
+.go .pill{display:inline-flex;align-items:center;gap:6px}.go svg{width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.wk{display:flex;flex-direction:column;gap:6px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+
 /* ---------- practice ---------- */
+.daily{all:unset;box-sizing:border-box;cursor:pointer;height:42px;padding:0 13px;border-radius:999px;border:1px solid var(--gold-lo);display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}.daily b{color:var(--gold-hi);font-size:15px;font-variant-numeric:tabular-nums}
+.ring{width:30px;height:30px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;background:radial-gradient(circle,var(--raise) 58%,transparent 60%),conic-gradient(var(--gold) var(--p),#3a342a 0)}
+.done .ring{background:var(--ok)}.done .ring .ck{visibility:visible;stroke:#06140c}.step.done .tx b{color:var(--muted)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}.ctl>.pill{display:flex;align-items:center;border-radius:14px}.ctl>.stepper{flex:1 1 190px}
 .dock{position:fixed;left:0;right:0;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px));z-index:19;background:linear-gradient(180deg,#1f1b12,#14110b);border-top:1px solid var(--hair);box-shadow:0 -10px 24px rgba(0,0,0,.45)}
 .dock .in{max-width:640px;margin:0 auto;padding:8px max(14px,env(safe-area-inset-right,0px)) 9px max(14px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:8px}
 .beats{display:flex;gap:5px}
@@ -270,7 +283,8 @@ input[type=range]{accent-color:var(--gold);width:100%;height:28px;margin:0}
   .nb[aria-selected="true"]::before{top:auto;left:0;width:2px;height:24px}
   header.top{position:static}.bar{padding-block:4px}
   main .wrap{padding-top:8px;gap:10px}
-  body:not(.has-dock) .neck{order:-1}
+  body:not(.has-dock) .neck{order:-2}
+  .testing #panel2{order:-1}.testing header.top,.testing #panel2 .card{display:none}
   .dock{left:var(--rail);bottom:0}
   .dock .in{max-width:none;flex-direction:row;align-items:center;gap:14px;padding-block:5px}
   .dock .beats{flex:0 0 150px}.dock .beats i{height:10px}.dk{flex:1}
@@ -422,7 +436,7 @@ const PROGS=[
 const DEF={key:0,tab:'scale',label:'deg',parent:false,scale:'major',chrom:false,hidden:[],sound:true,vert:false,
   caged:{shape:'E',minor:false,ov:'scale'},chord:{type:'maj',v:0,all:true},
   dia:{mode:'major',sev:false,sel:0,prog:'1645',pm:'m1',bpm:88,open:true,scale:true},
-  quiz:{mode:'none',ans:'deg',range:12},learn:'naturals',
+  quiz:{mode:'none',ans:'deg',range:12},learn:'naturals',chap:'neck',
   ex:{id:'run',pos:'E',str:5,n3:0,cfg:{}},met:{step:5,every:4,after:'hold',sig:4,demo:true,subc:false},omc:{pair:0,best:{}},log:{},day:{d:'',ex:{}},miss:{}};
 let S;
 try{S=Object.assign(structuredClone(DEF),JSON.parse(localStorage.getItem('ebony-fb2')||'{}'));}catch(e){S=structuredClone(DEF)}
@@ -676,7 +690,7 @@ function drawGuitar(){
   for(const f of INLAYS){const a=fy(f-1),b=fy(f),m=(a+b)/2,h=(b-a)*.56,w=hw(m)*2*.74;s+=`<rect x="${200-w/2}" y="${m-h/2}" width="${w}" height="${h}" rx="1" fill="url(#gPearl)" opacity=".9"/>`}
   for(let n=1;n<=22;n++){const y=fy(n),w=hw(y);s+=`<line x1="${200-w}" y1="${y}" x2="${200+w}" y2="${y}" stroke="#cfc8b8" stroke-width="1.5"/>`}
   // headstock
-  const head='M172.5 200 C170 182 160 150 152 118 C148 101 145 84 146 70 C146.500 62 150 58 156 55 C168 49 180 47 190 50.500 C195 52.300 198 55 200 58.500 C202 55 205 52.300 210 50.500 C220 47 232 49 244 55 C250 58 253.500 62 254 70 C255 84 252 101 248 118 C240 150 230 182 227.500 200 Z';
+  const head='M172.5 200 C170 182 160 150 152 118 C148 101 145 84 146 70 C146.500 62 150 58 156 55 C167 50 179 47.500 189 48.500 C194 49.100 197.500 50.800 200 53.500 C202.500 50.800 206 49.100 211 48.500 C221 47.500 233 50 244 55 C250 58 253.500 62 254 70 C255 84 252 101 248 118 C240 150 230 182 227.500 200 Z';
   s+=`<path d="${head}" fill="url(#gHead)" stroke="#eadfc2" stroke-width="2.4" stroke-linejoin="round"/>`;
   s+='<path d="M198.200 72 L184 86 L171 96 L184 106 L198.200 120 L193 96 Z" fill="url(#gPearl)"/><path d="M201.800 72 L216 86 L229 96 L216 106 L201.800 120 L207 96 Z" fill="url(#gPearl)"/>';
   s+='<path d="M190 186 Q185 160 200 151 Q215 160 210 186 Z" fill="#0c0c0c" stroke="#eadfc2" stroke-width="1.1"/>';
@@ -831,72 +845,56 @@ function viewDia(){
   renderMarks(marks,{lines:pts.length?[{pts}]:[],mutes,focus:v?Math.round(avgF(v.fr)):0});
 }
 
+/* ---------- theory notes ---------- */
+const DEMO={
+  naturals:['自然音在哪裡','白鍵的七個音。E–F、B–C 緊鄰在一起，其他都隔一格。第 12 品以後整個重複。'],
+  low:['先背第 6、5 弦','只看兩條低音弦的自然音。這兩條背熟，其他弦用八度指型就推得出來。'],
+  octaves:['八度指型','實線從第 6 弦出發：往高 2 格、再往高 3 格。虛線從第 5 弦出發，走法一樣。'],
+  unison:['第 5 品規則','每條弦的第 5 品等於下一條弦的空弦，只有 G 弦是第 4 品。調音和找同音都靠它。'],
+  intervals:['音程的形狀',''],
+  triads135:['1・3・5 骨架','大三和弦的三個音鋪滿整條指板，CAGED 和所有轉位都是從這張圖切出來的。'],
+};
+const tbl=(h,rows)=>`<div class="tbl"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const CHAPS=[
+ {id:'neck',zh:'認識指板',sub:'音名怎麼排、怎麼記最快',go:[['demo','naturals','看自然音'],['demo','low','只看低音弦'],['demo','unison','第 5 品規則'],['ex','q-deg','測驗：認位置']],
+  body:()=>li(['標準調音從粗到細是 <b>E A D G B E</b>，粗的是第 6 弦。','每往高一格升高<b>半音</b>。第 12 品就是空弦的高八度，之後全部重複。','自然音只有 <b>E–F</b> 和 <b>B–C</b> 相鄰，其他都隔一格。','先背第 6、5 弦，其他弦用八度推。這樣只要記兩條弦，不用記六條。'])},
+ {id:'oct',zh:'八度指型',sub:'找到一個音，就找到全部',go:[['demo','octaves','在指板上看'],['ex','q-find','測驗：找音']],
+  body:()=>li(['第 6 → 4 弦、第 5 → 3 弦：隔一條弦、<b>往高 2 格</b>。','第 4 → 2 弦、第 3 → 1 弦：隔一條弦、<b>往高 3 格</b>。因為經過 B 弦，要多一格。','第 6 弦和第 1 弦同一格，音名一樣。'])},
+ {id:'int',zh:'音程',sub:'兩個音之間的距離，也是形狀',go:[['demo','intervals','在指板上看'],['ex','q-int','測驗：認音程']],
+  body:()=>tbl(['半音','名稱','代號','形狀'],INT_ZH.map((z,i)=>[i,z,INT_NAME[i],['同一格','同弦 +1','同弦 +2','下一弦 −2','下一弦 −1','下一弦 同格','下一弦 +1','下一弦 +2','隔一弦 −2','隔一弦 −1','隔一弦 同格','隔一弦 +1'][i]]))+'<p class="hint">「下一弦」是往細的方向。只要形狀跨過 B 弦，就要再往高 1 格。先記大三度（下一弦 −1）和完全五度（下一弦 +2）。</p>'},
+ {id:'scale',zh:'大調音階與調號',sub:'全全半全全全半',go:[['tab','scale','去音階頁'],['ex','run','練音階上下行']],
+  body:()=>li(['公式是<b>全 全 半 全 全 全 半</b>，半音在 3–4 和 7–1 之間。','1 2 3 4 5 6 7 就是 Do Re Mi Fa Sol La Si。<b>首調</b>把主音當 1，所以換調時形狀不變，整組平移就好。','五度圈順時針走一格多一個 ♯，逆時針走一格多一個 ♭。點右上角的調就能看到。','每個大調都有一個<b>關係小調</b>，從第 6 級開始，用的是同一組音。C 大調和 A 小調就是一對。'])},
+ {id:'chord',zh:'和弦怎麼組成',sub:'把音階隔一個音疊起來',go:[['tab','chord','去和弦頁'],['demo','triads135','看 1・3・5'],['ex','ct','練和弦音']],
+  body:()=>'<p>從根音開始，每隔一個音拿一個，疊三層是三和弦，疊四層是七和弦。</p>'+tbl(['和弦','組成','聽起來'],[['大三','1 3 5','明亮'],['小三 m','1 ♭3 5','憂傷'],['減三 dim','1 ♭3 ♭5','緊張'],['增三 aug','1 3 ♯5','懸疑'],['maj7','1 3 5 7','柔和、慵懶'],['7','1 3 5 ♭7','藍調、想解決'],['m7','1 ♭3 5 ♭7','溫暖'],['m7♭5','1 ♭3 ♭5 ♭7','不安'],['dim7','1 ♭3 ♭5 𝄫7','戲劇化']])+li(['<b>3 度</b>決定大小調，<b>7 度</b>決定色彩。','sus 和弦拿 2 或 4 換掉 3，所以不大不小。add9 是三和弦再加 9（高八度的 2）。'])},
+ {id:'caged',zh:'CAGED 系統',sub:'五塊拼圖鋪滿指板',go:[['tab','caged','去 CAGED 頁'],['ex','tri','練三和弦轉位']],
+  body:()=>'<p>往高把位的順序永遠是 <b>C → A → G → E → D → C</b>。</p>'+tbl(['指型','根音在第幾弦'],[['C','5、2'],['A','5、3'],['G','6、3、1'],['E','6、4、1'],['D','4、2']])+li(['先練 <b>E 和 A</b>，就是平常的封閉和弦，最實用。','相鄰指型會重疊，換把位時就從重疊的音滑過去。','只適用標準調音。'])},
+ {id:'dia',zh:'順階和弦與功能',sub:'為什麼這幾個和弦總是一起出現',go:[['tab','dia','去順階頁'],['ex','chg','跟拍換和弦']],
+  body:()=>'<p>用同一個音階的音，從每一級各疊一個和弦，就是這個調的七個順階和弦。</p>'+tbl(['','1','2','3','4','5','6','7'],[['大調','I','ii','iii','IV','V','vi','vii°'],['小調','i','ii°','♭III','iv','v','♭VI','♭VII']])+li(['<b style="color:var(--d6)">主功能</b>（I、iii、vi）：穩定的家。','<b style="color:var(--d2)">下屬功能</b>（ii、IV）：離開家。','<b style="color:var(--d3)">屬功能</b>（V、vii°）：緊張，想回家。','小調常把 v 換成 <b>V 或 V7</b>（和聲小調），回家的力量才夠。'])},
+ {id:'mode',zh:'調式',sub:'同一組音，換一個家',go:[['tab','scale','去音階頁選調式'],['ex','q-ear','練聽音']],
+  body:()=>'<p>用大調的同一組音，但把別的級數當主音，色彩就變了。記<b>特色音</b>最快。</p>'+tbl(['調式','公式','特色音'],[['1 Ionian','1 2 3 4 5 6 7','就是大調'],['2 Dorian','1 2 ♭3 4 5 6 ♭7','6'],['3 Phrygian','1 ♭2 ♭3 4 5 ♭6 ♭7','♭2'],['4 Lydian','1 2 3 ♯4 5 6 7','♯4'],['5 Mixolydian','1 2 3 4 5 6 ♭7','♭7'],['6 Aeolian','1 2 ♭3 4 5 ♭6 ♭7','就是小調'],['7 Locrian','1 ♭2 ♭3 4 ♭5 ♭6 ♭7','♭5']])},
+ {id:'plan',zh:'六週學習路線',sub:'每一步都可以直接點去練',go:[],
+  body:()=>[['第 1 週','第 6、5 弦音名和八度',[['demo','low','看低音弦'],['ex','q-find','找音']]],['第 2 週','音階上下行、1・3・5 的位置',[['ex','run','上下行'],['ex','ct','和弦音']]],['第 3–4 週','CAGED，兩三天一個指型，從 E 和 A 開始',[['tab','caged','CAGED'],['ex','t3','三度模進']]],['第 5 週','順階和弦、1-6-4-5、2-5-1',[['tab','dia','順階'],['ex','chg','跟拍換和弦']]],['第 6 週','小調五聲、藍調，開始加速',[['scale','minp','小調五聲'],['ex','g4','四音一組']]]].map(([w,t,b])=>`<div class="wk"><b>${w}</b><span>${t}</span>${goBtns(b)}</div>`).join('')+'<p class="hint">之後可以接三和弦轉位、調式、七和弦琶音。不用等整週過完，熟了就往下走。</p>'},
+ {id:'src',zh:'參考資料',sub:'想看更完整的教學',go:[],
+  body:()=>li([['https://justinguitar.com/guitar-lessons/TB-031','JustinGuitar：The CAGED System Introduction'],['https://www.premierguitar.com/lessons/caged/the-caged-blueprint-guitar','Premier Guitar：The CAGED Blueprint'],['https://www.guitarworld.com/lessons/learn-the-caged-guitar-system-in-10-minutes','Guitar World：CAGED in 10 Minutes'],['https://www.daddario.com/en-au/blogs/guitar/guitarists-guide-to-the-caged-system','D’Addario：Guide to the CAGED System'],['https://www.fender.com/articles/how-to/major-guitar-scales','Fender：Major Guitar Scales'],['https://www.fachords.com/fretboard-intervals/','FaChords：Fretboard Intervals'],['https://guitarworld.com/lessons/learning-major-triads-all-over-neck','Guitar World：Major Triads All Over the Neck'],['https://musictheory.pugetsound.edu/mt21c/RomanNumeralsOfDiatonicSeventhChords.html','Puget Sound：Diatonic Seventh Chords'],['https://flypaper.soundfly.com/play/the-basics-of-the-dorian-mode-for-guitar/','Soundfly：The Dorian Mode'],['https://hubguitar.com/zh_han/fretboard/caged-guitar-chords-system','Hub Guitar（中文）：CAGED']].map(([u,t])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`))},
+];
+const goBtns=a=>a.length?`<div class="row tight go">${a.map(([k,v,t])=>`<button class="pill" data-act="go" data-k="${k}" data-v="${v}">${k==='ex'?METR:k==='demo'?EYE:''}${t}</button>`).join('')}</div>`:'';
+const EYE='<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 function viewLearn(){
-  const t=S.key,tL=keyL(),ns=setNames(scaleNotes(SC('major'))),c={t,tL};
-  const demos=[['naturals','自然音'],['octaves','八度指型'],['unison','第 5 品規則'],['intervals','音程形狀'],['triads135','1・3・5 骨架']];
-  panel.innerHTML=`<div class="headrow"><div class="grow"><span class="eyebrow">THEORY NOTES</span><span class="title">樂理筆記</span></div></div>
-  <div class="scroller">${demos.map(([k,l])=>`<button class="pill" data-act="demo" data-v="${k}" ${pressed(S.learn===k)}>${l}</button>`).join('')}</div>
-  <p class="lead" id="demoText"></p><p class="hint">完整筆記在指板下方。</p>`;
-  const iv=INT_ZH.map((z,i)=>`<tr><td>${i}</td><td>${z}</td><td>${INT_NAME[i]}</td><td>${fmt(CHROM[i])}</td><td>${['同一格','同弦 +1 格','同弦 +2 格','下一弦 −2 格','下一弦 −1 格','下一弦同一格','下一弦 +1 格','下一弦 +2 格','隔一弦 −2 格','隔一弦 −1 格','隔一弦同一格','隔一弦 +1 格'][i]}</td></tr>`).join('');
-  panel2.innerHTML=`<div class="learn">
-  <div class="card"><h3>1・認識指板</h3><ul>
-   <li>標準調音由低到高是 <b>E A D G B E</b>（第 6 到第 1 弦）。</li><li>每一格是一個<b>半音</b>，第 12 品是空弦的<b>高八度</b>。</li>
-   <li>自然音之間只有 <b>E–F</b> 和 <b>B–C</b> 是半音。</li>
-   <li><b>第 5 品規則</b>：任一弦的第 5 品等於下一條弦的空弦，<b>只有 G 弦是第 4 品</b>。</li>
-   <li>先背第 6、5 弦的音名，其他弦用八度指型推出來。</li></ul></div>
-  <div class="card"><h3>2・八度指型</h3><ul>
-   <li>第 6 → 4 弦、第 5 → 3 弦：<b>隔一弦、往高 2 格</b>。</li>
-   <li>第 4 → 2 弦、第 3 → 1 弦：<b>隔一弦、往高 3 格</b>（越過 B 弦多 1 格）。</li>
-   <li>第 6 弦和第 1 弦同一格是同名音。</li></ul></div>
-  <div class="card"><h3>3・音程</h3><div class="tbl"><table><tr><th>半音</th><th>名稱</th><th>代號</th><th>級數</th><th>指板形狀</th></tr>${iv}</table></div><p class="hint">跨到 B 弦時，「下一弦」的形狀要往高多 1 格。</p></div>
-  <div class="card"><h3>4・大調音階與調號</h3><ul><li>公式 <b>全 全 半 全 全 全 半</b>，3–4 和 7–1 是半音。</li>
-   <li>1234567 = Do Re Mi Fa Sol La Si。<b>首調</b>把主音當 1，換調時形狀不變，整個平移。</li>
-   <li>五度圈順時針每次多一個 ♯，逆時針每次多一個 ♭。</li><li>關係小調 = 大調第 6 級，兩者同一組音。</li></ul></div>
-  <div class="card"><h3>5・和弦組成</h3><ul>
-   <li>和弦 = <b>三度堆疊</b>。</li><li>大三 = 大三度 + 小三度（1 3 5）；小三 = 小三度 + 大三度（1 ♭3 5）；減三 1 ♭3 ♭5；增三 1 3 ♯5。</li>
-   <li>七和弦：maj7（1 3 5 7）、7（1 3 5 ♭7）、m7（1 ♭3 5 ♭7）、m7♭5（1 ♭3 ♭5 ♭7）、dim7（1 ♭3 ♭5 𝄫7）。</li>
-   <li>sus 用 2 或 4 取代 3 度；add9 是三和弦加 9。</li><li>大小調看 <b>3 度</b>，色彩看 <b>7 度與延伸音</b>。</li></ul></div>
-  <div class="card"><h3>6・CAGED 系統</h3><ul>
-   <li>順序永遠是 <b>C → A → G → E → D → C</b>。</li>
-   <li>根音：C 在 5、2 弦；A 在 5、3 弦；G 在 6、3、1 弦；E 在 6、4、1 弦；D 在 4、2 弦。</li>
-   <li>相鄰指型<b>共用根音</b>，用它來換把位。</li><li>只適用標準調音；進階可接三音一弦音階和三和弦轉位。</li></ul></div>
-  <div class="card"><h3>7・順階和弦與功能</h3><ul>
-   <li>大調 <b>I ii iii IV V vi vii°</b>；七和弦 Imaj7 ii7 iii7 IVmaj7 V7 vi7 viiø7。</li>
-   <li>小調 i ii° ♭III iv v ♭VI ♭VII；和聲小調讓 V 變成 V7。</li>
-   <li><b>主 T</b>（I iii vi）穩定、<b>下屬 SD</b>（ii IV）離開、<b>屬 D</b>（V vii°）想回家。</li></ul></div>
-  <div class="card"><h3>8・調式 Modes</h3><div class="tbl"><table><tr><th>調式</th><th>大調第幾級</th><th>公式</th><th>特色音</th></tr>
-   ${[['Ionian 大調','1','1 2 3 4 5 6 7','—'],['Dorian','2','1 2 ♭3 4 5 6 ♭7','6'],['Phrygian','3','1 ♭2 ♭3 4 5 ♭6 ♭7','♭2'],['Lydian','4','1 2 3 ♯4 5 6 7','♯4'],['Mixolydian','5','1 2 3 4 5 6 ♭7','♭7'],['Aeolian 小調','6','1 2 ♭3 4 5 ♭6 ♭7','♭6'],['Locrian','7','1 ♭2 ♭3 4 ♭5 ♭6 ♭7','♭5']].map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div></div>
-  <div class="card"><h3>9・六週學習路線</h3><ul>
-   <li><b>第 1 週</b>：第 6、5 弦音名與八度指型。</li><li><b>第 2 週</b>：大調音階的 1・3・5 位置。</li>
-   <li><b>第 3–4 週</b>：CAGED 五指型，一天一個。</li><li><b>第 5 週</b>：順階和弦、1-6-4-5、2-5-1。</li>
-   <li><b>第 6 週</b>：小調五聲與藍調音階。之後學三和弦轉位、調式、七和弦琶音。</li></ul></div>
-  <div class="card src"><h3>參考資料</h3><ul>
-   <li><a href="https://justinguitar.com/guitar-lessons/TB-031" target="_blank" rel="noopener">JustinGuitar – The CAGED System Introduction</a></li>
-   <li><a href="https://www.premierguitar.com/lessons/caged/the-caged-blueprint-guitar" target="_blank" rel="noopener">Premier Guitar – The CAGED Blueprint</a></li>
-   <li><a href="https://www.guitarworld.com/lessons/learn-the-caged-guitar-system-in-10-minutes" target="_blank" rel="noopener">Guitar World – CAGED in 10 minutes</a></li>
-   <li><a href="https://www.daddario.com/en-au/blogs/guitar/guitarists-guide-to-the-caged-system" target="_blank" rel="noopener">D’Addario – Guide to the CAGED System</a></li>
-   <li><a href="https://www.fender.com/articles/how-to/major-guitar-scales" target="_blank" rel="noopener">Fender – Major Guitar Scales</a></li>
-   <li><a href="https://www.fachords.com/fretboard-intervals/" target="_blank" rel="noopener">FaChords – Fretboard Intervals</a></li>
-   <li><a href="https://guitarworld.com/lessons/learning-major-triads-all-over-neck" target="_blank" rel="noopener">Guitar World – Major Triads All Over the Neck</a></li>
-   <li><a href="https://musictheory.pugetsound.edu/mt21c/RomanNumeralsOfDiatonicSeventhChords.html" target="_blank" rel="noopener">Puget Sound – Diatonic Seventh Chords</a></li>
-   <li><a href="https://flypaper.soundfly.com/play/the-basics-of-the-dorian-mode-for-guitar/" target="_blank" rel="noopener">Soundfly – The Dorian Mode</a></li>
-   <li><a href="https://hubguitar.com/zh_han/fretboard/caged-guitar-chords-system" target="_blank" rel="noopener">Hub Guitar（中文）– CAGED</a></li></ul></div></div>`;
-  const marks=[],lines=[],kd=S.learn;let txt='',focus=0;const map=new Map(ns.map(n=>[n.pc,n]));
-  if(kd==='naturals'){const cm=new Map(scaleNotes(SC('major'),0,0).map(n=>[n.pc,n]));for(const[s,f]of positions()){const n=cm.get(pcAt(s,f));if(n)marks.push({s,f,kind:'main',col:colorOf(n.lbl),root:n.lbl==='1',text:n.name})}
-    txt='所有自然音（鋼琴白鍵）。E–F、B–C 中間沒有空格，第 12 品之後整個重複。';}
-  else if(kd==='octaves'){const r=mod(t-4,12);for(const[s,f]of positions())if(pcAt(s,f)===t)marks.push({s,f,kind:'main',root:true,text:ns[0].name});
-    for(const b of[r,r+12])if(b+5<=NF)lines.push({pts:[[0,b],[2,b+2]],col:'var(--d5)',op:.8,w:3},{pts:[[2,b+2],[4,b+5]],col:'var(--d6)',op:.8,w:3});
-    const r5=mod(t-9,12);for(const b of[r5,r5+12])if(b+5<=NF)lines.push({pts:[[1,b],[3,b+2]],col:'var(--d4)',op:.8,w:3,dash:true},{pts:[[3,b+2],[5,b+5]],col:'var(--d2)',op:.8,w:3,dash:true});
-    txt=`所有的 ${ns[0].name}。實線從第 6 弦出發（+2 格、再 +3 格），虛線從第 5 弦出發。`;}
-  else if(kd==='unison'){for(let s=0;s<5;s++){const f=s===3?4:5;for(const b of[0,12]){if(b+f>NF)continue;const pc=pcAt(s,b+f),lbl=CHROM[mod(pc-t,12)];
-      marks.push({s,f:b+f,kind:'main',col:colorOf(lbl),text:nameOfPc(pc)},{s:s+1,f:b,kind:'main',col:colorOf(lbl),text:nameOfPc(pc)});lines.push({pts:[[s,b+f],[s+1,b]],op:.6,w:3})}}
-    txt='每條弦的第 5 品等於下一條弦的空弦，只有 G 弦是第 4 品。';}
+  const t=S.key,tL=keyL(),ns=setNames(scaleNotes(SC('major'))),c={t,tL},kd=DEMO[S.learn]?S.learn:'naturals',me=ns[0].name;let txt=DEMO[kd][1],focus=0;
+  const marks=[],lines=[],map=new Map(ns.map(n=>[n.pc,n]));
+  if(kd==='naturals'||kd==='low'){const cm=new Map(scaleNotes(SC('major'),0,0).map(n=>[n.pc,n]));for(const[s,f]of positions()){const n=cm.get(pcAt(s,f));if(n&&(kd!=='low'||s<2))marks.push({s,f,kind:'main',col:colorOf(n.lbl),root:n.lbl==='1',text:n.name})}}
+  else if(kd==='octaves'){const L6=mod(t-4,12),L5=mod(t-9,12);for(const[s,f]of positions())if(pcAt(s,f)===t)marks.push({s,f,kind:'main',root:true,text:me});
+    for(const b of[L6,L6+12])if(b+5<=NF)lines.push({pts:[[0,b],[2,b+2]],col:'var(--d5)',op:.85,w:3},{pts:[[2,b+2],[4,b+5]],col:'var(--d6)',op:.85,w:3});
+    for(const b of[L5,L5+12])if(b+5<=NF)lines.push({pts:[[1,b],[3,b+2]],col:'var(--d4)',op:.85,w:3,dash:true},{pts:[[3,b+2],[5,b+5]],col:'var(--d2)',op:.85,w:3,dash:true});focus=Math.min(L6,L5)+2;txt=`指板上所有的 ${me}。`+txt}
+  else if(kd==='unison'){for(let s=0;s<5;s++){const f=s===3?4:5;for(const b of[0,12]){const pc=pcAt(s,b+f),l=CHROM[mod(pc-t,12)];
+      marks.push({s,f:b+f,kind:'main',col:colorOf(l),text:nameOfPc(pc)},{s:s+1,f:b,kind:'main',col:colorOf(l),text:nameOfPc(pc)});lines.push({pts:[[s,b+f],[s+1,b]],op:.6,w:3})}}}
   else if(kd==='intervals'){let r=mod(t-9,12);if(r<2)r+=12;
-    for(let s=1;s<=3;s++)for(let f=r-2;f<=r+4;f++){if(f<0)continue;const semi=TUNING[s]+f-(TUNING[1]+r);if(semi<0||semi>12)continue;marks.push({s,f,kind:semi===0?'main':'dim',root:semi===0,col:semi===0?null:colorOf(CHROM[semi%12]),text:semi===12?'8va':INT_NAME[semi]})}
-    focus=r;txt=`以第 5 弦第 ${r} 品的 ${ns[0].name} 為根音，一個八度內的所有音程。M3 在下一弦往回 1 格，P5 在下一弦往前 2 格。`;}
-  else{for(const[s,f]of positions()){const n=map.get(pcAt(s,f));if(n&&['1','3','5'].includes(n.lbl))marks.push({s,f,kind:'main',col:colorOf(n.lbl),root:n.lbl==='1',text:labelOf(n,c)})}
-    txt=`${ns[0].name} 大三和弦的 1・3・5 遍布整個指板，CAGED 指型和轉位都從這張圖切出來。`;}
-  document.getElementById('demoText').textContent=txt;
+    for(let s=1;s<=3;s++)for(let f=r-2;f<=r+4;f++){const semi=TUNING[s]+f-(TUNING[1]+r);if(semi<0||semi>12)continue;marks.push({s,f,kind:semi===0?'main':'dim',root:semi===0,ring:semi===4||semi===7,col:semi===0?null:colorOf(CHROM[semi%12]),text:semi===12?'8':INT_NAME[semi]})}
+    focus=r+1;txt=`以第 5 弦第 ${r} 品的 ${me} 當根音，往上一個八度內的所有音程。圈起來的大三度 M3 和完全五度 P5 最重要。`}
+  else for(const[s,f]of positions()){const n=map.get(pcAt(s,f));if(n&&['1','3','5'].includes(n.lbl))marks.push({s,f,kind:'main',col:colorOf(n.lbl),root:n.lbl==='1',text:labelOf(n,c)})}
+  panel.innerHTML=head('樂理筆記',DEMO[kd][0])+`<p class="lead">${txt}</p>`;
+  panel2.innerHTML=`<div class="chaps">${CHAPS.map((x,i)=>{const on=S.chap===x.id;return `<section class="chap ${on?'on':''}"><button data-act="chap" data-v="${x.id}" aria-expanded="${on}"><i>${i+1}</i><span><b>${x.zh}</b><small>${x.sub}</small></span>${CHEV}</button>${on?`<div class="cb">${x.body()}${goBtns(x.go)}</div>`:''}</section>`}).join('')}</div>`;
   renderMarks(marks,{lines,focus});
 }
 
@@ -1102,8 +1100,19 @@ function focusDrill(){const t=el$('drillTop');if(!t)return;const top=t.getBoundi
 
 /* ---------- practice log ---------- */
 const dayKey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-function logTime(sec,id){if(sec<5)return;const k=dayKey();if(S.day.d!==k)S.day={d:k,ex:{}};if(id)S.day.ex[id]=Math.round((S.day.ex[id]||0)+sec);S.log[k]=Math.round((S.log[k]||0)+Math.min(sec,7200));const ks=Object.keys(S.log).sort();while(ks.length>90)delete S.log[ks.shift()]}
+function logTime(sec,id){if(sec<5)return;const k=dayKey();if(id)dayAdd(id,Math.min(sec,7200));S.log[k]=Math.round((S.log[k]||0)+Math.min(sec,7200));const ks=Object.keys(S.log).sort();while(ks.length>90)delete S.log[ks.shift()]}
 function streakDays(){let n=0;const d=new Date();if(!S.log[dayKey(d)])d.setDate(d.getDate()-1);while(S.log[dayKey(d)]){n++;d.setDate(d.getDate()-1)}return n}
+
+/* ---------- today's menu: five short steps, a different set every day ---------- */
+const DAILY={warm:['chr','mov','perm','spi'],seq:['g3','t3','ct','g4','arp','n3','burst'],chord:['omc','chg','tri'],test:['q-deg','q-find','q-int','q-ear']};
+function todayMenu(){const d=new Date(),n=Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5),p=a=>a[n%a.length],got=id=>S.day.d===dayKey()?S.day.ex[id]||0:0;
+  return[['暖身',p(DAILY.warm),120],['音階','run',180],['模進',p(DAILY.seq),180],['和弦',p(DAILY.chord),120],['測驗',p(DAILY.test),10]].map(([t,id,goal])=>({t,id,goal,ex:EXS.find(e=>e.id===id),got:got(id),done:got(id)>=goal}))}
+function dayAdd(id,n){const k=dayKey();if(S.day.d!==k)S.day={d:k,ex:{}};const m=todayMenu().find(x=>x.id===id),was=m&&m.done;S.day.ex[id]=Math.round((S.day.ex[id]||0)+n);
+  if(m&&!was&&S.day.ex[id]>=m.goal){const nx=todayMenu().find(x=>!x.done);setTimeout(()=>toast(nx?`<b>${m.t}</b>完成！下一個：${nx.ex.zh}`:'<b>今日菜單全部完成！</b>'),350)}}
+const dailyBtn=()=>{const m=todayMenu(),d=m.filter(x=>x.done).length;return `<button class="daily" data-act="sheet" data-v="daily" aria-label="今日菜單，完成 ${d} 項，共 ${m.length} 項"><span>今日</span><b>${d}/${m.length}</b></button>`};
+// tests bring back what you got wrong
+const wpick=(arr,key)=>{const w=arr.map(x=>1+1.5*(S.miss[key(x)]||0));let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<arr.length;i++)if((r-=w[i])<=0)return arr[i];return arr[arr.length-1]};
+function mark(key,ok){const n=clamp((S.miss[key]||0)+(ok?-1:1),0,4);if(n)S.miss[key]=n;else delete S.miss[key]}
 
 /* ---------- chord helpers ---------- */
 function chordBox(fr,name,sub,cls='',fg=null){const v=fr.filter(f=>f>0),mx=Math.max(...v,1),st=mx<=4?1:Math.min(...v),n=Math.max(4,mx-st+1),x=i=>16+i*15,y=i=>22+i*18;let s='';
@@ -1132,7 +1141,7 @@ function omcStart(){const a=ac();if(!a)return;omcStop();M.bus=a.createGain();M.b
   if(navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>{if(RT.omc)WL=w;else w.release()}).catch(()=>{});update()}
 
 /* ================= practice views ================= */
-const exHead=(ex,right='')=>`<div class="headrow"><div class="grow"><span class="eyebrow">練習・${ex.g}・${LV[ex.lv]}</span><button class="title" data-act="sheet" data-v="ex">${ex.zh}${CHEV}</button></div>${right}</div>`;
+const exHead=(ex,right='')=>head(`${ex.g}・${LV[ex.lv]}`,ex.zh,'ex',right+dailyBtn());
 const stepper=(act,b,sp2,la,lb)=>`<div class="stepper"><button data-act="${act}" data-v="-1" aria-label="${la}">${PREV}</button><div class="mid"><b>${b}</b><span>${sp2}</span></div><button data-act="${act}" data-v="1" aria-label="${lb}">${NEXT}</button></div>`;
 const varRow=(ex,c)=>ex.vars?`<div class="scroller">${ex.vars.map((t,i)=>`<button class="pill" data-act="exVar" data-v="${i}" ${pressed(i===c.v)}>${t}</button>`).join('')}</div>`:'';
 function logCard(ex){const today=S.log[dayKey()]||0,d=streakDays(),c=cfg(ex);
@@ -1147,10 +1156,10 @@ function viewDrill(ex){
   let ctl='',usesScale=ex.kind==='notes'&&ex.g!=='手指'||ex.id==='tri';
   if(ex.step==='pos')ctl=stepper('posStep',`${P.pos.L} 指型`,`第 ${P.frets[0]}–${P.frets[1]} 品`,'低一個把位','高一個把位');
   if(ex.step==='str')ctl=stepper('strStep',`第 ${6-S.ex.str} 弦`,'空弦到第 12 品','低音弦','高音弦');
-  if(ex.step==='n3'){const n=scaleNotes(P.sc)[S.ex.n3%7],f=P.seq[0]?P.seq[0].f:0;ctl=stepper('n3Step',`從 ${fmt(n.lbl)} 級（${n.name}）開始`,`第 6 弦第 ${f} 品起`,'低一級','高一級')}
+  if(ex.step==='n3'){const n=scaleNotes(P.sc)[S.ex.n3%7],f=P.seq[0]?P.seq[0].f:0;ctl=stepper('n3Step',`${fmt(n.lbl)} 級 ${n.name} 起`,`第 6 弦第 ${f} 品`,'低一級','高一級')}
   const pick=usesScale?`<button class="pill" data-act="sheet" data-v="scale">${scaleNotes(P.sc)[0].name} ${P.sc.zh}<small>更換</small></button>`:ex.id==='chg'?`<button class="pill" data-act="sheet" data-v="prog">${curProg().name}<small>更換進行</small></button>`:'';
   const ask=RT.ask?`<div class="card ask"><p class="lead">剛剛到 <b>${RT.ask.bpm} BPM</b>。每個音都乾淨嗎？</p><div class="row"><button class="goldbtn" data-act="clean" data-v="1">乾淨，記下來</button><button class="ghostbtn" data-act="clean" data-v="0">還不行</button></div></div>`:'';
-  panel.innerHTML=`${exHead(ex)}<p class="lead">${ex.how}${P.note?` <b>${P.note}</b>`:''}</p>${pick?`<div class="row">${pick}</div>`:''}${ctl}${varRow(ex,c)}${ask}<div id="drillTop">${P.seq?'<div class="tabbox" id="tab"></div>':P.chords?'<div class="chbox" id="chBox"></div>':'<div class="bigbeat"><b id="bigBeat">1</b><span>按下面的播放鍵開始</span></div>'}</div>`;
+  panel.innerHTML=`${exHead(ex)}<p class="lead">${ex.how}${P.note?` <b>${P.note}</b>`:''}</p>${pick||ctl?`<div class="ctl">${pick}${ctl}</div>`:''}${varRow(ex,c)}${ask}<div id="drillTop">${P.seq?'<div class="tabbox" id="tab"></div>':P.chords?'<div class="chbox" id="chBox"></div>':'<div class="bigbeat"><b id="bigBeat">1</b><span>按下面的播放鍵開始</span></div>'}</div>`;
   panel2.innerHTML=`${logCard(ex)}<div class="card"><h3>怎麼用漸快</h3><p class="lead">從輕鬆彈得乾淨的速度開始，讓節拍器自己往上加。<b>彈錯就按 −</b>，它會退一級，並在那個速度重新數滿小節。卡住時改用「進二退一」，或把每次加的幅度調成 2。</p>${srcLine(ex)}</div>`;
   if(P.chords)showChord(0);
   else if(P.seq){drawTab(pageItems(P,0,0,0,pagePlan(P)));renderMarks(P.base,{crop:P.crop})}
@@ -1170,12 +1179,14 @@ function viewOmc(ex){
 }
 
 /* ---------- fretboard & ear tests ---------- */
-function newInt(){let r,t,semi;const F=Math.min(12,S.quiz.range);do{const s=Math.floor(Math.random()*5),f=1+Math.floor(Math.random()*F);const s2=Math.min(5,s+Math.floor(Math.random()*3)),f2=f-3+Math.floor(Math.random()*7);r={s,f};t={s:s2,f:f2};semi=TUNING[s2]+f2-TUNING[s]-f}while(t.f<0||t.f>NF||semi<1||semi>12);RT.q={r,t,semi,res:null}}
-function newEar(){const ns=scaleNotes(SC(S.scale));let n;do{n=ns[Math.floor(Math.random()*ns.length)]}while(RT.q&&RT.q.n&&ns.length>1&&n.pc===RT.q.n.pc);const base=48+mod(S.key,12);RT.q={n,midi:base+mod(n.pc-S.key,12)+(Math.random()<.35?12:0),base,res:null,ear:true}}
+function newInt(){const c=Array.from({length:10},rndInt);RT.q=wpick(c,q=>q.key)}
+function rndInt(){let r,t,semi;const F=Math.min(12,S.quiz.range);do{const s=Math.floor(Math.random()*5),f=1+Math.floor(Math.random()*F);const s2=Math.min(5,s+Math.floor(Math.random()*3)),f2=f-3+Math.floor(Math.random()*7);r={s,f};t={s:s2,f:f2};semi=TUNING[s2]+f2-TUNING[s]-f}while(t.f<0||t.f>NF||semi<1||semi>12);return{r,t,semi,res:null,key:'i|'+semi}}
+function newEar(){const ns=scaleNotes(SC(S.scale));let n;do{n=wpick(ns,x=>'e|'+x.lbl)}while(RT.q&&RT.q.n&&ns.length>1&&n.pc===RT.q.n.pc);const base=48+mod(S.key,12);RT.q={n,key:'e|'+n.lbl,midi:base+mod(n.pc-S.key,12)+(Math.random()<.35?12:0),base,res:null,ear:true}}
 function playEar(){const a=ac(),q=RT.q;if(!a||!q||!q.ear)return;const t=a.currentTime+.08,m=isMin(SC(S.scale));[0,m?3:4,7,12].forEach((x,i)=>pluckAt(q.base+x,t+i*.02,.32,a.destination));pluckAt(q.midi,t+1.25,.6,a.destination)}
 function viewTest(ex){
   const sc=SC(S.scale),ns=setNames(scaleNotes(sc)),Q=S.quiz,m=Q.mode;
-  if(m==='deg'&&!RT.q)newQ();if(m==='find'&&!RT.find)newFind();if(m==='int'&&!RT.q)newInt();if(m==='ear'&&!RT.q)newEar();
+  if(RT.q&&RT.q.m!==m)RT.q=null;
+  if(m==='deg'&&!RT.q)newQ();if(m==='find'&&!RT.find)newFind();if(m==='int'&&!RT.q)newInt();if(m==='ear'&&!RT.q)newEar();if(RT.q)RT.q.m=m;
   const acc=RT.total?Math.round(RT.score/RT.total*100):0,q=RT.q;let body='',crop=null,marks=[];
   let ans='';const btns=(opts,good)=>`<div class="answers" style="grid-template-columns:repeat(${opts.length>7?6:opts.length},minmax(0,1fr))">${opts.map(o=>`<button class="${q.res&&o.v===good?'ok':''} ${q.res==='bad'&&o.v===q.pick?'bad':''}" data-act="ans" data-v="${o.v}">${o.t}</button>`).join('')}</div>`;
   const degOpts=ns.map(n=>({v:n.pc,t:fmt(n.lbl)}));
@@ -1203,8 +1214,9 @@ function viewTest(ex){
   renderMarks(marks,{crop,zones:m==='find'&&!crop?[{win:[0,Q.range],letter:'練',col:'#5c4b22'}]:null,focus:q&&q.f!=null?q.f:0});
 }
 function newQ(){const ns=scaleNotes(SC(S.scale)),map=new Map(ns.map(n=>[n.pc,n]));const pool=[...positions(S.quiz.range)].filter(([s,f])=>map.has(pcAt(s,f)));
-  let p;do{p=pool[Math.floor(Math.random()*pool.length)]}while(RT.q&&pool.length>1&&p[0]===RT.q.s&&p[1]===RT.q.f);RT.q={s:p[0],f:p[1],n:map.get(pcAt(p[0],p[1])),res:null};}
-function newFind(){const ns=scaleNotes(SC(S.scale));let n;do{n=ns[Math.floor(Math.random()*ns.length)]}while(RT.find&&ns.length>1&&n.pc===RT.find.n.pc);
+  const key=([s,f])=>S.quiz.ans==='deg'?'d|'+map.get(pcAt(s,f)).lbl+'|'+s:'n|'+s+'-'+f;
+  let p;do{p=wpick(pool,key)}while(RT.q&&pool.length>1&&p[0]===RT.q.s&&p[1]===RT.q.f);RT.q={s:p[0],f:p[1],n:map.get(pcAt(p[0],p[1])),res:null,key:key(p)};}
+function newFind(){const ns=scaleNotes(SC(S.scale));let n;do{n=wpick(ns,x=>'f|'+x.lbl)}while(RT.find&&ns.length>1&&n.pc===RT.find.n.pc);
   const total=[...positions(S.quiz.range)].filter(([s,f])=>pcAt(s,f)===n.pc).length;RT.find={n,found:new Set(),wrong:[],total,done:false,reveal:false}}
 function nextQ(){const m=S.quiz.mode;if(m==='int')newInt();else if(m==='ear')newEar();else newQ()}
 function resetTest(full){RT.q=null;RT.find=null;if(full){RT.score=RT.total=RT.streak=0}}
@@ -1212,7 +1224,7 @@ function resetTest(full){RT.q=null;RT.find=null;if(full){RT.score=RT.total=RT.st
 /* ---------- transport dock ---------- */
 const dock=el$('dock');
 const modeText=(c)=>c.mode==='steady'?['固定','速度不變']:[c.mode==='stair'?'進二退一':'漸快',`${c.from} → ${c.to}`];
-function renderDock(){const ex=EX(),show=S.tab==='quiz'&&['notes','chords','click'].includes(ex.kind);dock.hidden=!show;document.body.classList.toggle('has-dock',show);document.body.classList.toggle('playing',M.on);if(!show)return;
+function renderDock(){const ex=EX(),show=S.tab==='quiz'&&['notes','chords','click'].includes(ex.kind);dock.hidden=!show;document.body.classList.toggle('has-dock',show);document.body.classList.toggle('testing',S.tab==='quiz'&&ex.kind==='quiz');document.body.classList.toggle('playing',M.on);if(!show)return;
   const c=cfg(ex),m=modeText(c),sig=S.met.sig;
   if(el$('beats').children.length!==sig)el$('beats').innerHTML='<i></i>'.repeat(sig);
   const p=el$('dkP');p.innerHTML=M.on?STOP:PLAY;p.setAttribute('aria-label',M.on?'停止':'開始');
@@ -1258,6 +1270,9 @@ const SHEETS={
   dmode(){return `<h4>選擇調式</h4><div class="list">${[['major','大小小大大小減，最基本的一組'],['minor','關係大調從第 6 級開始數'],['harm','升高第 7 音，V 級變成大三和弦']].map(([k,d])=>`<button class="li" data-act="dMode" data-v="${k}" ${pressed(k===S.dia.mode)}><span class="tx"><b>${scaleNotes(SC(k))[0].name} ${DMZ[k]}　<em>${curDiaOf(k)}</em></b><span>${d}</span></span>${CHECK}</button>`).join('')}</div>`},
   quiz(){return `<h4>練習設定</h4><h5>怎麼回答</h5>${seg('qAns',S.quiz.ans,[['deg','級數'],['name','音名']])}<h5>範圍</h5>${seg('qRange',S.quiz.range,[[5,'0–5 品'],[12,'0–12 品'],[22,'全指板']])}
     `},
+  daily(){const m=todayMenu(),t=S.log[dayKey()]||0,f=x=>x.goal===10?`${Math.min(x.got,10)} / 10 題`:x.id==='omc'?`${Math.min(2,Math.floor(x.got/60))} / 2 回`:`${Math.floor(x.got/60)}:${String(x.got%60).padStart(2,'0')} / ${x.goal/60}:00`;
+    return `<h4>今日菜單</h4><p class="lead">大約 10 分鐘，每天自動換一組。點下去就開始，做到目標會自動打勾。</p><div class="list" style="margin-top:12px">${m.map(x=>`<button class="li step ${x.done?'done':''}" data-act="pickEx" data-v="${x.id}"><i class="ring" style="--p:${Math.min(100,x.got/x.goal*100)}%">${x.done?CHECK:''}</i><span class="tx"><b>${x.ex.zh}　<em>${x.t}</em></b><span>${f(x)}</span></span></button>`).join('')}</div>
+    <p class="hint" style="margin-top:14px">今天已經練了 ${Math.floor(t/60)} 分鐘，連續 ${streakDays()} 天。</p>`},
   ex(){return `<h4>選擇練習</h4>${EXG.map(g=>`<h5>${g}</h5><div class="list">${EXS.filter(e=>e.g===g).map(e=>{const b=(S.ex.cfg[e.id]||{}).best;return `<button class="li" data-act="pickEx" data-v="${e.id}" ${pressed(e.id===S.ex.id)}><span class="tx"><b>${e.zh}　<em class="lv l${e.lv}">${LV[e.lv]}</em></b><span>${e.how.split('。')[0]}。</span></span>${b?`<span class="bb">${b}<small>BPM</small></span>`:''}${CHECK}</button>`}).join('')}</div>`).join('')}`},
   met(){const ex=EX(),c=cfg(ex),fixed=['rhy','pyr'].includes(ex.id)||ex.kind==='chords',rg=(id,l,v)=>`<label class="rng"><span>${l}</span><input type="range" id="${id}" data-rng="${id}" min="30" max="240" step="1" value="${v}"><b id="${id}V">${v}</b></label>`;
     const sw=(id,on,t,d)=>`<label class="set"><span class="tx"><b>${t}</b><span>${d}</span></span><span class="sw"><input type="checkbox" data-tog="${id}" ${on?'checked':''}><i></i></span></label>`;
@@ -1346,12 +1361,14 @@ document.addEventListener('click',e=>{
     case 'earPlay':playEar();return;
     case 'qAns':S.quiz.ans=v;break;
     case 'qRange':S.quiz.range=+v;resetTest();break;
-    case 'ans':{const q=RT.q;if(!q||q.res)return;const m=S.quiz.mode,ok=+v===(m==='int'?q.semi:q.n.pc);q.res=ok?'ok':'bad';q.pick=+v;RT.total++;if(ok){RT.score++;RT.streak++}else RT.streak=0;
+    case 'ans':{const q=RT.q;if(!q||q.res)return;const m=S.quiz.mode,ok=+v===(m==='int'?q.semi:q.n.pc);q.res=ok?'ok':'bad';q.pick=+v;RT.total++;mark(q.key,ok);dayAdd(ex.id,1);if(ok){RT.score++;RT.streak++}else RT.streak=0;
       if(m==='int'){pluck(TUNING[q.r.s]+q.r.f);pluck(TUNING[q.t.s]+q.t.f,.45)}else if(m==='ear'){const c=ac();if(c)pluckAt(q.midi,c.currentTime+.02,.55,c.destination)}else pluck(TUNING[q.s]+q.f);
       update();setTimeout(()=>{if(S.tab==='quiz'&&RT.q===q){nextQ();update();if(m==='ear')playEar()}},(ok?800:1800)+(m==='deg'?0:500));return}
     case 'reveal':RT.find.reveal=true;break;
     case 'nextFind':newFind();break;
-    case 'demo':S.learn=v;break;
+    case 'chap':{const y=el.getBoundingClientRect().top;S.chap=S.chap===v?'':v;update();const n=panel2.querySelector(`[data-act=chap][data-v=${v}]`);scrollBy(0,n.getBoundingClientRect().top-y);n.focus({preventScroll:true});return}
+    case 'go':{const k=el.dataset.k;if(k==='demo'){S.learn=v;scrollTo({top:0,behavior:calm()?'auto':'smooth'});break}
+      stopAll();resetTest(true);RT.enter=true;scrollTo(0,0);if(k==='ex'){S.tab='quiz';S.ex.id=v}else if(k==='scale'){S.tab='scale';S.scale=v;S.hidden=[]}else S.tab=v;update();if(v==='q-ear')playEar();return}
     default:return;
   }
   update();if(re&&M.on){if(S.tab==='quiz')metStart(true);else if(progOn()){startProg();viewDia()}}
@@ -1372,8 +1389,8 @@ svg.addEventListener('click',e=>{
   let f;if(u<0){if(u<-G.gap*1.2)return;f=0}else{f=G.pos.findIndex((p,i)=>i>0&&u<p);if(f<0)return}
   const p=pcAt(s,f),midi=TUNING[s]+f;pluck(midi);
   if(S.tab==='quiz'&&EX().id==='q-find'){const F=RT.find;if(F.done||f>S.quiz.range)return;
-    if(p===F.n.pc){F.found.add(s+'-'+f);if(F.found.size>=F.total){F.done=true;RT.score++;RT.total++;RT.streak++}}
-    else{F.wrong.push([s,f]);setTimeout(()=>{F.wrong.shift();RT.noanim=true;if(S.tab==='quiz')VIEWS.quiz()},900)}
+    if(p===F.n.pc){F.found.add(s+'-'+f);if(F.found.size>=F.total){F.done=true;RT.score++;RT.total++;RT.streak++;dayAdd('q-find',2)}}
+    else{mark('f|'+F.n.lbl,false);F.wrong.push([s,f]);setTimeout(()=>{F.wrong.shift();RT.noanim=true;if(S.tab==='quiz')VIEWS.quiz()},900)}
     RT.noanim=true;VIEWS.quiz();return}
   if(S.tab==='quiz')return;
   toast(`第 ${6-s} 弦・${f===0?'空弦':'第 '+f+' 品'}　<b>${nameOfPc(p)}</b>　${tonicName()} 調的 ${fmt(CHROM[mod(p-S.key,12)])} 級`);
@@ -1382,6 +1399,8 @@ svg.addEventListener('click',e=>{
 
 let lastW=0;new ResizeObserver(()=>{const w=neckEl.clientWidth;if(!w||Math.abs(w-lastW)<2)return;lastW=w;layout();RT.noanim=true;VIEWS[S.tab]()}).observe(neckEl);
 drawGuitar();renderHeader();layout();update();
+// offline copy for the installed app (GitHub Pages only; other hosts have no manifest link)
+if('serviceWorker' in navigator&&isSecureContext&&location.protocol!=='file:'&&document.querySelector('link[rel=manifest]'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
