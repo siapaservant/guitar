@@ -290,7 +290,7 @@ const mod=(a,n)=>((a%n)+n)%n;
 const fmt=l=>String(l).replace(/bb/g,'𝄫').replace(/b/g,'♭').replace(/##/g,'𝄪').replace(/#/g,'♯');
 function parseDeg(l){const m=String(l).match(/^(bb|b|##|#)?(\d+)$/);const acc={bb:-2,b:-1,'#':1,'##':2}[m[1]]||0;const n=+m[2];return{n,acc,semi:NAT[(n-1)%7]+12*Math.floor((n-1)/7)+acc}}
 const degNum=l=>((parseDeg(l).n-1)%7)+1;
-function spell(rootPc,rootL,lbl){const d=parseDeg(lbl);const pc=mod(rootPc+d.semi,12);const L=mod(rootL+d.n-1,7);const a=mod(pc-NAT[L]+6,12)-6;return{pc,L,name:LET[L]+ACC[a],lbl}}
+function spell(rootPc,rootL,lbl){const d=parseDeg(lbl);const pc=mod(rootPc+d.semi,12);const L=mod(rootL+d.n-1,7);const a=mod(pc-NAT[L]+6,12)-6;return{pc,L,a,name:LET[L]+ACC[a],lbl}}
 const pcAt=(s,f)=>mod(TUNING[s]+f,12);
 const sp=s=>s.split(' ');
 
@@ -370,11 +370,18 @@ let S;
 try{S=Object.assign(structuredClone(DEF),JSON.parse(localStorage.getItem('ebony-fb2')||'{}'));}catch(e){S=structuredClone(DEF)}
 for(const k of ['caged','chord','dia','quiz','ex','met','omc','log'])S[k]=Object.assign(structuredClone(DEF[k]),S[k]||{});
 const save=()=>{try{localStorage.setItem('ebony-fb2',JSON.stringify(S))}catch(e){}};
-const RT={flash:null,q:null,find:null,score:0,total:0,streak:0,play:null,playIdx:-1,scrollTo:null,noanim:false,cagedMemo:null,sheet:null,ask:null,omc:null,omcAsk:null,P:null};
+const RT={nm:null,q:null,find:null,score:0,total:0,streak:0,play:null,playIdx:-1,scrollTo:null,noanim:false,cagedMemo:null,sheet:null,ask:null,omc:null,omcAsk:null,P:null};
 /* ================= theory helpers ================= */
-const keyL=()=>KEYS[S.key][1];
-const nameOfPc=pc=>(FLATPREF.has(S.key)||S.key===5?FLAT_N:SHARP_N)[pc];
-function scaleNotes(sc,t=S.key,tL=KEYS[t][1]){return sc.d.map(l=>spell(t,tL,l))}
+const ALTL={1:0,3:1,6:4,8:4,10:5};
+function tonicL(pc,degs){const def=KEYS[pc][1],alt=ALTL[pc];if(alt==null)return def;
+  const min=degs.includes('b3')&&!degs.includes('3');if(min&&(pc===1||pc===8))return alt;
+  const cost=L=>degs.reduce((n,l)=>passing(l,degs)?n:n+[0,1,3,5][Math.abs(spell(pc,L,l).a)],0);return cost(alt)<=cost(def)-2?alt:def}
+const passing=(l,degs)=>l==='b5'&&degs.includes('5')||l==='b3'&&degs.includes('3'); // blue notes, spelled as simply as possible
+const keyL=sc=>tonicL(S.key,(sc||SC('major')).d);
+const nameOfPc=pc=>(RT.nm||SHARP_N)[pc];
+function scaleNotes(sc,t=S.key,tL=tonicL(t,sc.d)){return sc.d.map(l=>{const n=spell(t,tL,l);if(passing(l,sc.d)&&(Math.abs(n.a)>1||/[EB]♯|[CF]♭/.test(n.name)))n.name=SHARP_N[n.pc];return n})}
+// names for all 12 notes in the current context: scale notes first, then ♭ or ♯ to match them
+function setNames(ns){const flat=ns.some(n=>n.name.includes('♭'));RT.nm=(flat?FLAT_N:SHARP_N).slice();ns.forEach(n=>RT.nm[n.pc]=n.name);return ns}
 function ctxFor(t,tL,sc){const c={t,tL};if(sc&&sc.p&&sc.p!==1){c.pPc=mod(t-NAT[sc.p-1],12);c.pL=mod(tL-(sc.p-1),7)}return c}
 function parentLbl(n,c){const k=mod(n.L-c.pL,7)+1;const a=mod(n.pc-(c.pPc+NAT[k-1])+6,12)-6;return({'-2':'bb','-1':'b','0':'','1':'#','2':'##'})[a]+k}
 function labelOf(n,c){ // n: {pc,L?,name?,lbl}
@@ -385,7 +392,9 @@ function labelOf(n,c){ // n: {pc,L?,name?,lbl}
 }
 const colorOf=lbl=>`var(--d${degNum(lbl)})`;
 function chordTones(rootPc,rootL,type){return sp(CH(type).f).map(l=>spell(rootPc,rootL,l))}
-function chordName(rootName,type){return rootName+CH(type).sym}
+const chordL=(pc,type)=>tonicL(pc,sp(CH(type).f));
+// the tonic as it is written on the current page
+function tonicName(){const d=S.tab==='chord'?sp(CH(S.chord.type).f):SC(S.tab==='caged'?(S.caged.minor?'minor':'major'):S.tab==='dia'?S.dia.mode:S.tab==='learn'?'major':S.scale).d;return spell(S.key,tonicL(S.key,d),'1').name}
 
 function buildDiatonic(sc,t,tL,sev){
   const ns=scaleNotes(sc,t,tL);const out=[];
@@ -553,11 +562,11 @@ function renderMarks(marks,extra={}){
     if(m.ring)c+=`<circle cx="${x}" cy="${y}" r="${r+3.5}" fill="none" stroke="${m.ringCol||'var(--gold-hi)'}" stroke-width="2.2"/>`;
     s+=`<g class="m">${c}</g>`;
   }
-  if(RT.flash){for(let s0=0;s0<6;s0++)for(let f=0;f<=NF;f++)if(pcAt(s0,f)===RT.flash.pc){const[x,y]=pt(along(f),across(s0));s+=`<circle class="flash" cx="${x}" cy="${y}" r="${rad(f)+5}" fill="none" stroke="var(--gold-hi)" stroke-width="2" stroke-dasharray="4 3"/>`}}
   gDyn.innerHTML=s;
   if(!G.vert)RT.scrollTo=null;if(RT.scrollTo!=null){const f=RT.scrollTo;RT.scrollTo=null;const y=G.headL+along(f);const rect=svg.getBoundingClientRect();const abs=rect.top+scrollY+y*(rect.height/G.H);
     const vis=abs>scrollY+140&&abs<scrollY+innerHeight-80;if(!vis)scrollTo({top:abs-innerHeight*.45,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 }
+let flT;function flashPc(p){let s='';for(const[s0,f]of positions())if(pcAt(s0,f)===p){const[x,y]=pt(along(f),across(s0));s+=`<circle class="flash" cx="${x}" cy="${y}" r="${rad(f)+5}" fill="none" stroke="var(--gold-hi)" stroke-width="2" stroke-dasharray="4 3"/>`}gCur.innerHTML=s;clearTimeout(flT);flT=setTimeout(()=>{if(!M.on)gCur.innerHTML=''},1700)}
 function* positions(maxF=NF){for(let s=0;s<6;s++)for(let f=0;f<=maxF;f++)yield[s,f]}
 
 
@@ -604,7 +613,7 @@ function drawGuitar(){
   s+='<path d="M190 186 Q185 160 200 151 Q215 160 210 186 Z" fill="#0c0c0c" stroke="#eadfc2" stroke-width="1.1"/>';
   s+='<rect x="174" y="196" width="52" height="5" rx="1" fill="#efe6cf"/>';
   const postsL=[[172,152],[165,116],[158,80]],postsR=[[228,152],[235,116],[242,80]];
-  [...postsL,...postsR].forEach(([x,y],i)=>{const left=i<3,bx=left?x-36:x+36;s+=`<line x1="${x}" y1="${y}" x2="${bx}" y2="${y}" stroke="url(#gGold)" stroke-width="4"/><ellipse cx="${bx+(left?-4:4)}" cy="${y}" rx="10" ry="7" fill="url(#gGold)" stroke="#6b5216"/>`});
+  [...postsL,...postsR].forEach(([x,y],i)=>{const left=i<3,bx=left?x-36:x+36;s+=`<line x1="${x}" y1="${y}" x2="${bx}" y2="${y}" stroke="#b8932b" stroke-width="4"/><ellipse cx="${bx+(left?-4:4)}" cy="${y}" rx="10" ry="7" fill="url(#gGold)" stroke="#6b5216"/>`});
   // strings
   const ws=[1.6,1.4,1.2,1,.8,.7];
   for(let i=0;i<6;i++){const xn=179+i*8.4,xb=172+i*11.2,xt=170+i*12,post=i<3?postsL[i]:postsR[5-i];const col=i<3?'#cdbf9f':'#e8e8e4';
@@ -629,11 +638,11 @@ function replayIntro(){const intro=document.getElementById('intro'),st=document.
 /* ================= views ================= */
 const panel=document.getElementById('panel'),panel2=document.getElementById('panel2');
 const pressed=b=>`aria-pressed="${!!b}"`;
-const keyTitle=()=>KEYS[S.key][0];
+const keyTitle=()=>KEYS[S.key][0]; // major-key name
 const seg=(act,cur,opts)=>`<div class="seg" role="group">${opts.map(([v,t])=>`<button data-act="${act}" data-v="${v}" ${pressed(String(cur)===String(v))}>${t}</button>`).join('')}</div>`;
 
 function viewScale(){
-  const sc=SC(S.scale),ns=scaleNotes(sc),c=ctxFor(S.key,keyL(),sc);
+  const sc=SC(S.scale),ns=setNames(scaleNotes(sc)),c=ctxFor(S.key,keyL(sc),sc);
   const rel=sc.p!==1?`　關係大調是 <b>${LET[c.pL]+ACC[mod(c.pPc-NAT[c.pL]+6,12)-6]}</b>。`:'';
   panel.innerHTML=`<div class="headrow"><div class="grow"><span class="eyebrow">SCALE · ${sc.en.toUpperCase()}</span>
    <button class="title" data-act="sheet" data-v="scale">${ns[0].name} ${sc.zh}${CHEV}</button></div><button class="goldbtn" data-act="goPractice" data-v="scale">練這個</button></div>
@@ -649,8 +658,8 @@ function viewScale(){
 }
 
 function viewCaged(){
-  const C=S.caged,minor=C.minor,t=S.key,tL=keyL();
-  const sc=SC(minor?'minor':'major'),ns=scaleNotes(sc),pent=scaleNotes(SC(minor?'minp':'majp'));const c=ctxFor(t,tL,sc);
+  const C=S.caged,minor=C.minor,t=S.key;
+  const sc=SC(minor?'minor':'major'),tL=keyL(sc),ns=setNames(scaleNotes(sc)),pent=scaleNotes(SC(minor?'minp':'majp'));const c=ctxFor(t,tL,sc);
   const chordT=chordTones(t,tL,minor?'m':'maj'),rootName=ns[0].name+(minor?'m':'');
   const map=new Map(ns.map(n=>[n.pc,n])),pmap=new Map(pent.map(n=>[n.pc,n])),cpc=new Map(chordT.map(n=>[n.pc,n]));
   const marks=[],zones=[],lines=[];let info='',title='';
@@ -687,7 +696,7 @@ function viewCaged(){
 }
 
 function viewChord(){
-  const t=S.key,tL=keyL(),type=S.chord.type,ch=CH(type),tones=chordTones(t,tL,type),c={t,tL};
+  const t=S.key,type=S.chord.type,ch=CH(type),tL=chordL(t,type),tones=setNames(chordTones(t,tL,type)),c={t,tL};
   const vs=voicingsFor(t,type);if(S.chord.v>=vs.length)S.chord.v=0;const v=vs[S.chord.v];
   const stack=tones.slice(1).map((n,i)=>INT_ZH[mod(n.pc-tones[i].pc,12)]).join(' + ');
   panel.innerHTML=`<div class="headrow"><div class="grow"><span class="eyebrow">CHORD · ${ch.zh}</span>
@@ -707,14 +716,14 @@ function viewChord(){
   renderMarks(marks,{lines:pts.length?[{pts}]:[],mutes});
 }
 
-const curDia=()=>buildDiatonic(SC(S.dia.mode),S.key,keyL(),S.dia.sev);
+const curDia=()=>buildDiatonic(SC(S.dia.mode),S.key,keyL(SC(S.dia.mode)),S.dia.sev);
 function progChords(){
   const p=PROGS.find(x=>x.id===S.dia.prog),dia=buildDiatonic(SC('major'),S.key,keyL(),!!p.sev);
   let prev=null;return p.seq.map(d=>{let ch=dia[d-1];if(p.dom)ch={...ch,type:'7',name:ch.root.name+'7',roman:['I','II','III','IV','V','VI','VII'][d-1]+'7',sym:'7'};
     const v=pickVoicing(ch.root.pc,ch.type,prev??4,S.dia.open);prev=v?avgF(v.fr):prev;return{...ch,v,deg:d}});
 }
 function viewDia(){
-  const sc=SC(S.dia.mode),dia=curDia(),c=ctxFor(S.key,keyL(),sc),ns=scaleNotes(sc),nmap=new Map(ns.map(n=>[n.pc,n]));
+  const sc=SC(S.dia.mode),dia=curDia(),c=ctxFor(S.key,keyL(sc),sc),ns=setNames(scaleNotes(sc)),nmap=new Map(ns.map(n=>[n.pc,n]));
   const p=PROGS.find(x=>x.id===S.dia.prog),pcs=progChords(),playing=RT.play!=null;
   let ch,v;if(playing&&RT.playIdx>=0){ch=pcs[RT.playIdx];v=ch.v}else{ch=dia[S.dia.sel];v=pickVoicing(ch.root.pc,ch.type,5,S.dia.open)}
   RT.diaV=v;
@@ -738,7 +747,7 @@ function viewDia(){
 }
 
 function viewLearn(){
-  const t=S.key,tL=keyL(),ns=scaleNotes(SC('major')),c={t,tL};
+  const t=S.key,tL=keyL(),ns=setNames(scaleNotes(SC('major'))),c={t,tL};
   const demos=[['naturals','自然音'],['octaves','八度指型'],['unison','第 5 品規則'],['intervals','音程形狀'],['triads135','1・3・5 骨架']];
   panel.innerHTML=`<div class="headrow"><div class="grow"><span class="eyebrow">THEORY NOTES</span><span class="title">樂理筆記</span></div></div>
   <div class="scroller">${demos.map(([k,l])=>`<button class="pill" data-act="demo" data-v="${k}" ${pressed(S.learn===k)}>${l}</button>`).join('')}</div>
@@ -880,13 +889,13 @@ const RHY=[[0,.75],[0,.25],[0,.5,.75],[0,.25,.5]];
 function buildP(ex){
   const c=cfg(ex),sig=S.met.sig;let sc=SC(S.scale),note='';
   if(ex.need7&&sc.d.length!==7){const o=sc;sc=SC(isMin(sc)?'minor':'major');note=`${o.zh}不是七聲音階，這個練習改用${sc.zh}。`}
-  const ns=scaleNotes(sc),cx=ctxFor(S.key,keyL(),sc),P={ex,sc,note,seq:null,even:true,rhythm:()=>U(c.sub)};
+  const ns=setNames(scaleNotes(sc)),cx=ctxFor(S.key,keyL(sc),sc),P={ex,sc,note,seq:null,even:true,rhythm:()=>U(c.sub)};
   const it=(x,o)=>({s:x.s,f:x.f,t:labelOf(x.n,cx),col:colorOf(x.n.lbl),root:x.n.lbl==='1',...o});
   if(ex.kind==='chords'){
     if(ex.id==='chg'){P.per=[4,2,1][c.v]||4;P.chords=progChords().filter(x=>x.v).map(x=>({name:x.name,sub:x.roman,fr:x.v.fr,root:x.root.pc,L:x.root.L,type:x.type}))}
     else{const type=isMin(sc)?'m':'maj',set=ex.vars[c.v].slice(3);P.per=2;
       const vs=voicingsFor(S.key,type).filter(v=>v.g.endsWith(set)&&Math.max(...v.fr.filter(x=>x!=null))<=13).sort((a,b)=>avgF(a.fr)-avgF(b.fr));
-      P.chords=vs.concat(vs.slice(1,-1).reverse()).map(v=>({name:ns[0].name+CH(type).sym,sub:v.lab,fr:v.fr,root:S.key,L:keyL(),type}))}
+      P.chords=vs.concat(vs.slice(1,-1).reverse()).map(v=>({name:ns[0].name+CH(type).sym,sub:v.lab,fr:v.fr,root:S.key,L:chordL(S.key,type),type}))}
     const fs=P.chords.flatMap(x=>x.fr.filter(f=>f!=null));P.crop=cropOf(fs);return P}
   if(ex.kind==='click')return P;
   let seq;
@@ -1024,7 +1033,7 @@ function showChord(i){const P=RT.P,a=P.chords[i],b=P.chords[(i+1)%P.chords.lengt
 /* ---------- one-minute changes ---------- */
 const OCH={C:[0,'maj'],A:[9,'maj'],G:[7,'maj'],E:[4,'maj'],D:[2,'maj'],Am:[9,'m'],Em:[4,'m'],Dm:[2,'m'],F:[5,'maj']};
 const PAIRS=[['A','D'],['A','E'],['D','E'],['Am','C'],['Em','D'],['G','Em'],['G','D'],['C','G'],['Am','E'],['Dm','Am'],['Am','F'],['C','F'],['G','F']];
-function openCh(n){const[pc,type]=OCH[n];return{name:n,root:pc,L:KEYS[pc][1],type,fr:n==='F'?[1,3,3,2,1,1]:OPEN[pc+'|'+type]}}
+function openCh(n){const[pc,type]=OCH[n];return{name:n,root:pc,L:chordL(pc,type),type,fr:n==='F'?[1,3,3,2,1,1]:OPEN[pc+'|'+type]}}
 function omcStop(cut=true){if(RT.omc){clearInterval(RT.omc.t);if(cut)RT.omc.bus.disconnect();RT.omc=null;wake(false)}}
 function omcStart(){const a=ac();if(!a)return;omcStop();M.bus=a.createGain();M.bus.connect(a.destination);const t0=a.currentTime+.1;for(let i=0;i<3;i++)clickAt(t0+i,1);clickAt(t0+3,3);for(let i=0;i<3;i++)clickAt(t0+63+i*.18,3);
   RT.omcAsk=null;const st=performance.now()+100;const o=RT.omc={t:0,bus:M.bus,phase:'pre'};
@@ -1041,7 +1050,7 @@ function logCard(ex){const today=S.log[dayKey()]||0,d=streakDays(),c=cfg(ex);
   return `<div class="stat" style="grid-template-columns:repeat(${cells.length},1fr)">${cells.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`}
 const srcLine=ex=>ex.src?`<p class="hint">延伸閱讀：<a href="${ex.src[1]}" target="_blank" rel="noopener" style="color:var(--gold-hi)">${ex.src[0]}</a></p>`:'';
 function viewQuiz(){const ex=EX();S.quiz.mode=ex.kind==='quiz'?ex.id.slice(2):'none';
-  if(ex.kind==='quiz')viewTest(ex);else if(ex.kind==='omc')viewOmc(ex);else viewDrill(ex);renderDock()}
+  if(ex.kind==='quiz')viewTest(ex);else if(ex.kind==='omc')viewOmc(ex);else viewDrill(ex)}
 
 function viewDrill(ex){
   const c=cfg(ex),P=RT.P=buildP(ex);if(M.on)M.P=P;
@@ -1055,7 +1064,7 @@ function viewDrill(ex){
   panel2.innerHTML=`${logCard(ex)}<div class="card"><h3>怎麼用漸快</h3><p class="lead">從輕鬆彈得乾淨的速度開始，讓節拍器自己往上加。<b>彈錯就按 −</b>，它會退一級，並在那個速度重新數滿小節。卡住時改用「進二退一」，或把每次加的幅度調成 2。</p>${srcLine(ex)}</div>`;
   if(P.chords)showChord(0);
   else if(P.seq){drawTab(pageItems(P,0,0,0,pagePlan(P)));renderMarks(P.base,{crop:P.crop})}
-  else{const ns=scaleNotes(SC(S.scale)),cx=ctxFor(S.key,keyL(),SC(S.scale)),map=new Map(ns.map(n=>[n.pc,n])),marks=[];for(const[s,f]of positions()){const n=map.get(pcAt(s,f));if(n)marks.push({s,f,kind:'dim',col:colorOf(n.lbl),text:labelOf(n,cx)})}renderMarks(marks)}
+  else{const ns=scaleNotes(SC(S.scale)),cx=ctxFor(S.key,keyL(SC(S.scale)),SC(S.scale)),map=new Map(ns.map(n=>[n.pc,n])),marks=[];for(const[s,f]of positions()){const n=map.get(pcAt(s,f));if(n)marks.push({s,f,kind:'dim',col:colorOf(n.lbl),text:labelOf(n,cx)})}renderMarks(marks)}
 }
 function viewOmc(ex){
   const i=S.omc.pair%PAIRS.length,pr=PAIRS[i],A=openCh(pr[0]),B=openCh(pr[1]),key=pr.join('-'),best=S.omc.best[key]||0,o=RT.omc,ask=RT.omcAsk;
@@ -1075,7 +1084,7 @@ function newInt(){let r,t,semi;const F=Math.min(12,S.quiz.range);do{const s=Math
 function newEar(){const ns=scaleNotes(SC(S.scale));let n;do{n=ns[Math.floor(Math.random()*ns.length)]}while(RT.q&&RT.q.n&&ns.length>1&&n.pc===RT.q.n.pc);const base=48+mod(S.key,12);RT.q={n,midi:base+mod(n.pc-S.key,12)+(Math.random()<.35?12:0),base,res:null,ear:true}}
 function playEar(){const a=ac(),q=RT.q;if(!a||!q||!q.ear)return;const t=a.currentTime+.08,m=isMin(SC(S.scale));[0,m?3:4,7,12].forEach((x,i)=>pluckAt(q.base+x,t+i*.02,.32,a.destination));pluckAt(q.midi,t+1.25,.6,a.destination)}
 function viewTest(ex){
-  const sc=SC(S.scale),ns=scaleNotes(sc),Q=S.quiz,m=Q.mode;
+  const sc=SC(S.scale),ns=setNames(scaleNotes(sc)),Q=S.quiz,m=Q.mode;
   if(m==='deg'&&!RT.q)newQ();if(m==='find'&&!RT.find)newFind();if(m==='int'&&!RT.q)newInt();if(m==='ear'&&!RT.q)newEar();
   const acc=RT.total?Math.round(RT.score/RT.total*100):0,q=RT.q;let body='',crop=null,marks=[];
   let ans='';const btns=(opts,good)=>`<div class="answers" style="grid-template-columns:repeat(${opts.length>7?6:opts.length},minmax(0,1fr))">${opts.map(o=>`<button class="${q.res&&o.v===good?'ok':''} ${q.res==='bad'&&o.v===q.pick?'bad':''}" data-act="ans" data-v="${o.v}">${o.t}</button>`).join('')}</div>`;
@@ -1152,7 +1161,7 @@ const SHEETS={
   scale(){const groups=[...new Set(SCALES.map(s=>s.g))];
     return `<h4>選擇音階</h4>${groups.map(g=>`<h5>${g}</h5><div class="list">${SCALES.filter(s=>s.g===g).map(s=>`<button class="li" data-act="pickScale" data-v="${s.id}" ${pressed(s.id===S.scale)}><span class="tx"><b>${s.zh}　<span style="display:inline;font-size:12px;color:var(--muted)">${s.en}</span></b><span>${s.desc.split('。')[0]}。</span></span>${CHECK}</button>`).join('')}</div>`).join('')}`},
   chord(){const G2=[['三和弦',['maj','m','dim','aug','sus2','sus4']],['六和弦與七和弦',['6','m6','7','maj7','m7','m7b5','dim7','mM7','augM7','7sus4']],['延伸和弦',['add9','9','maj9','m9']]];
-    return `<h4>選擇和弦</h4>${G2.map(([g,ids])=>`<h5>${g}</h5><div class="cgrid">${ids.map(id=>{const c=CH(id);return `<button data-act="pickChord" data-v="${id}" ${pressed(id===S.chord.type)}><b>${keyTitle()}${c.sym}</b><span>${c.zh}</span></button>`}).join('')}</div>`).join('')}`},
+    return `<h4>選擇和弦</h4>${G2.map(([g,ids])=>`<h5>${g}</h5><div class="cgrid">${ids.map(id=>{const c=CH(id);return `<button data-act="pickChord" data-v="${id}" ${pressed(id===S.chord.type)}><b>${spell(S.key,chordL(S.key,id),'1').name}${c.sym}</b><span>${c.zh}</span></button>`}).join('')}</div>`).join('')}`},
   prog(){const dia=buildDiatonic(SC('major'),S.key,keyL(),false),dia7=buildDiatonic(SC('major'),S.key,keyL(),true);
     return `<h4>和弦進行</h4><div class="list">${PROGS.map(p=>`<button class="li" data-act="pickProg" data-v="${p.id}" ${pressed(p.id===S.dia.prog)}><span class="tx"><b>${p.name}　<span style="display:inline;font-size:12px;color:var(--muted)">${p.zh}</span></b><span>${keyTitle()} 調：${p.seq.map(d=>dia[d-1].root.name+(p.dom?'7':p.sev?dia7[d-1].sym:dia[d-1].sym)).join(' – ')}</span></span>${CHECK}</button>`).join('')}</div>`},
   quiz(){return `<h4>練習設定</h4><h5>怎麼回答</h5>${seg('qAns',S.quiz.ans,[['deg','級數'],['name','音名']])}<h5>範圍</h5>${seg('qRange',S.quiz.range,[[5,'0–5 品'],[12,'0–12 品'],[22,'全指板']])}
@@ -1175,11 +1184,11 @@ function closeSheet(){if(!RT.sheet)return;RT.sheet=null;sheetEl.classList.remove
 /* ================= update / events ================= */
 const VIEWS={scale:viewScale,caged:viewCaged,chord:viewChord,dia:viewDia,quiz:viewQuiz,learn:viewLearn};
 function renderHeader(){
-  document.getElementById('keyK').textContent=keyTitle();
+  document.getElementById('keyK').textContent=tonicName();
   document.getElementById('keyL').textContent=S.tab==='chord'?'根音':S.tab==='scale'||S.tab==='quiz'?SC(S.scale).zh:S.tab==='caged'?(S.caged.minor?'小調':'大調'):S.tab==='dia'?SC(S.dia.mode).zh:'調性';
   document.querySelectorAll('.nb').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===S.tab));
 }
-function update(){save();renderHeader();VIEWS[S.tab]();if(RT.sheet)sheetC.innerHTML=SHEETS[RT.sheet]()}
+function update(){save();renderHeader();VIEWS[S.tab]();renderDock();if(RT.sheet)sheetC.innerHTML=SHEETS[RT.sheet]()}
 let toastT;function toast(h){const t=document.getElementById('toast');t.innerHTML=h;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2600)}
 function stopAll(){stopPlay();metStop(false);omcStop();RT.ask=null;RT.omcAsk=null}
 function stopPlay(){if(RT.play){clearInterval(RT.play);RT.play=null;RT.playIdx=-1}}
@@ -1273,8 +1282,8 @@ svg.addEventListener('click',e=>{
     else{F.wrong.push([s,f]);setTimeout(()=>{F.wrong.shift();RT.noanim=true;if(S.tab==='quiz')VIEWS.quiz()},900)}
     RT.noanim=true;VIEWS.quiz();return}
   if(S.tab==='quiz')return;
-  toast(`第 ${6-s} 弦・${f===0?'空弦':'第 '+f+' 品'}　<b>${nameOfPc(p)}</b>　${keyTitle()} 調的 ${fmt(CHROM[mod(p-S.key,12)])} 級`);
-  RT.flash={pc:p};RT.noanim=true;VIEWS[S.tab]();clearTimeout(RT.flT);RT.flT=setTimeout(()=>{RT.flash=null;RT.noanim=true;VIEWS[S.tab]()},1700);
+  toast(`第 ${6-s} 弦・${f===0?'空弦':'第 '+f+' 品'}　<b>${nameOfPc(p)}</b>　${tonicName()} 調的 ${fmt(CHROM[mod(p-S.key,12)])} 級`);
+  flashPc(p)
 });
 
 let lastW=0;new ResizeObserver(()=>{const w=neckEl.clientWidth;if(!w||Math.abs(w-lastW)<2)return;lastW=w;layout();RT.noanim=true;VIEWS[S.tab]()}).observe(neckEl);
