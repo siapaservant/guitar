@@ -138,6 +138,11 @@ div.dot{cursor:default}
 
 /* ---------- neck ---------- */
 .neck{position:relative;min-width:0;border-radius:18px;background:radial-gradient(120% 50% at 50% 0%,#1b170f,var(--ink));padding-block:8px;border:1px solid rgba(212,175,55,.08)}
+.nscroll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:16px}
+.nscroll::-webkit-scrollbar{display:none}
+.mini{position:relative;height:26px;margin:4px 10px 0;border-radius:8px;background:#17130c;border:1px solid var(--line);touch-action:none;cursor:pointer;overflow:hidden}
+.mini b{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:11px;font-weight:500;color:var(--faint);pointer-events:none;font-variant-numeric:tabular-nums}
+.mini .win{position:absolute;top:1px;bottom:1px;border-radius:6px;background:rgba(212,175,55,.2);box-shadow:inset 0 0 0 1.5px var(--gold)}
 #neckSvg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #neckSvg text{font-family:var(--f-body);pointer-events:none}
 .m{transform-box:fill-box;transform-origin:center;animation:pop .28s cubic-bezier(.2,1.4,.4,1) both}
@@ -232,6 +237,27 @@ input[type=range]{accent-color:var(--gold);width:100%;height:28px;margin:0}
 
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + 12px + env(safe-area-inset-bottom,0px));z-index:25;background:rgba(24,21,14,.97);border:1px solid var(--gold-lo);color:var(--text);padding:9px 16px;border-radius:999px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.5);max-width:calc(100% - 32px);text-align:center;width:max-content}
 .toast b{color:var(--gold-hi)}
+/* ---------- phone held sideways: tabs become a left rail, the neck comes first ---------- */
+@media (orientation:landscape) and (max-height:500px){
+  :root{--nav-h:0px;--rail:calc(58px + env(safe-area-inset-left,0px))}
+  body{padding-left:var(--rail)}
+  .wrap{padding-left:14px}
+  nav.bottom{top:0;right:auto;width:58px;padding:0 0 0 env(safe-area-inset-left,0px);border-top:0;border-right:1px solid var(--hair);z-index:21}
+  nav.bottom .in{grid-template-columns:1fr;grid-template-rows:repeat(6,1fr);height:100%}
+  .nb{font-size:10px;gap:1px}.nb svg{width:20px;height:20px}
+  .nb[aria-selected="true"]::before{top:auto;left:0;width:2px;height:24px}
+  header.top{position:static}.bar{padding-block:4px}
+  main .wrap{padding-top:8px;gap:10px}
+  body:not(.has-dock) .neck{order:-1}
+  .dock{left:var(--rail);bottom:0}
+  .dock .in{max-width:none;flex-direction:row;align-items:center;gap:14px;padding-block:5px}
+  .dock .beats{flex:0 0 150px}.dock .beats i{height:10px}.dk{flex:1}
+  .dock .play{width:40px;height:40px}.rnd{min-width:38px;height:38px}.bpm b{font-size:22px}
+  .has-dock main .wrap{padding-bottom:72px}
+  .toast,.has-dock .toast{left:calc(50% + 29px);bottom:62px}
+  .tabbox{min-height:118px;padding:2px 4px 0}
+  .sheet .body{max-height:94vh}
+}
 @media (prefers-reduced-motion:reduce){.bpm b.up,.m,.pulse,.flash,.intro .t3{animation:none}.sheet .body,.sheet .bd{transition:none}}
 </style>
 </head>
@@ -251,7 +277,7 @@ input[type=range]{accent-color:var(--gold);width:100%;height:28px;margin:0}
 
 <main><div class="wrap">
   <section class="panel" id="panel"></section>
-  <div class="neck" id="neck"><svg id="neckSvg" xmlns="http://www.w3.org/2000/svg"><g id="stat"></g><g id="dyn"></g><g id="cur"></g></svg></div>
+  <div class="neck" id="neck"><div class="nscroll" id="nscroll"><svg id="neckSvg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="吉他指板"><g id="stat"></g><g id="dyn"></g><g id="cur"></g></svg></div><div class="mini" id="mini" aria-hidden="true" hidden></div></div>
   <section class="panel" id="panel2"></section>
 </div></main>
 
@@ -361,7 +387,7 @@ const PROGS=[
 
 
 /* ================= state ================= */
-const DEF={key:0,tab:'scale',label:'deg',parent:false,scale:'major',chrom:false,hidden:[],sound:true,
+const DEF={key:0,tab:'scale',label:'deg',parent:false,scale:'major',chrom:false,hidden:[],sound:true,vert:false,
   caged:{shape:'E',minor:false,ov:'scale'},chord:{type:'maj',v:0,all:true},
   dia:{mode:'major',sev:false,sel:0,prog:'1645',bpm:88,open:true,scale:true},
   quiz:{mode:'none',ans:'deg',range:12},learn:'naturals',
@@ -370,7 +396,7 @@ let S;
 try{S=Object.assign(structuredClone(DEF),JSON.parse(localStorage.getItem('ebony-fb2')||'{}'));}catch(e){S=structuredClone(DEF)}
 for(const k of ['caged','chord','dia','quiz','ex','met','omc','log'])S[k]=Object.assign(structuredClone(DEF[k]),S[k]||{});
 const save=()=>{try{localStorage.setItem('ebony-fb2',JSON.stringify(S))}catch(e){}};
-const RT={nm:null,q:null,find:null,score:0,total:0,streak:0,play:null,playIdx:-1,scrollTo:null,noanim:false,cagedMemo:null,sheet:null,ask:null,omc:null,omcAsk:null,P:null};
+const RT={nm:null,q:null,find:null,score:0,total:0,streak:0,play:null,playIdx:-1,enter:false,noanim:false,cagedMemo:null,sheet:null,ask:null,omc:null,omcAsk:null,P:null};
 /* ================= theory helpers ================= */
 const ALTL={1:0,3:1,6:4,8:4,10:5};
 function tonicL(pc,degs){const def=KEYS[pc][1],alt=ALTL[pc];if(alt==null)return def;
@@ -470,20 +496,22 @@ function tick(acc){if(!S.sound)return;const a=ac();if(!a)return;const o=a.create
 
 /* ================= fretboard geometry & static drawing ================= */
 const neckEl=document.getElementById('neck'),svg=document.getElementById('neckSvg'),gStat=document.getElementById('stat'),gDyn=document.getElementById('dyn'),gCur=document.getElementById('cur');
-let G=null,CROP=null,CROPK='';
+const nsc=document.getElementById('nscroll'),mini=document.getElementById('mini');
+let G=null,CROP=null,CROPK='',LASTF='';
 function layout(){
-  const W=Math.max(300,neckEl.clientWidth),crop=W<720?CROP:null,vert=W<720&&!crop,rr=Math.pow(2,-1/12),shp=n=>0.6*Math.pow(rr,n-1)+0.2;
+  const W=Math.max(300,neckEl.clientWidth),crop=W<720?CROP:null,vert=W<720&&!crop&&S.vert,low=innerHeight<500,rr=Math.pow(2,-1/12),shp=n=>0.6*Math.pow(rr,n-1)+0.2;
   const raw=[0];for(let n=1;n<=NF;n++)raw[n]=raw[n-1]+shp(n);
   const g={vert,W};
   if(vert){g.padA=26;g.padB=36;g.gap=Math.min(66,(W-g.padA-g.padB)/6);g.bw=g.gap*6;g.x0=g.padA+((W-g.padA-g.padB)-g.bw)/2;
     g.headL=g.gap*2.6;const k=1.75*g.gap/shp(1);g.pos=raw.map(x=>x*k);g.Lb=g.pos[NF]+g.gap*.25;g.tail=g.gap*1.5;g.H=g.headL+g.Lb+g.tail;}
   else if(crop){g.padT=14;g.padBot=26;g.gap=clamp(W/11,30,36);g.bw=g.gap*6;g.headL=g.gap*2.6;g.tail=g.gap*1.5;
     const a=crop.lo>0?raw[crop.lo-1]:0,L=crop.lo>0?12:g.gap*1.25,k=(W-L-10)/(raw[crop.hi]-a);g.pos=raw.map(x=>x*k);g.Lb=g.pos[NF]+g.gap*.25;g.H=g.padT+g.bw+g.padBot;g.vx=g.headL+a*k-L;}
-  else{g.padT=32;g.padBot=26;g.gap=Math.max(30,Math.min(46,W/30));g.bw=g.gap*6;g.headL=Math.max(100,g.gap*2.6);g.tail=g.gap*1.5;
+  else if(W<720){g.scroll=true;g.padT=30;g.padBot=24;g.gap=low?28:34;g.bw=g.gap*6;g.headL=g.gap*2.6;g.tail=g.gap*1.5;const k=g.gap*2.35;g.pos=raw.map(x=>x*k);g.Lb=g.pos[NF]+g.gap*.25;g.H=g.padT+g.bw+g.padBot;g.VW=g.headL+g.Lb+g.tail+2;}
+  else{g.padT=low?16:32;g.padBot=low?22:26;g.gap=low?26:Math.max(30,Math.min(46,W/30));g.bw=g.gap*6;g.headL=Math.max(100,g.gap*2.6);g.tail=g.gap*1.5;
     const avail=W-g.headL-g.tail-4-g.gap*.25;const k=avail/raw[NF];g.pos=raw.map(x=>x*k);g.Lb=g.pos[NF]+g.gap*.25;g.H=g.padT+g.bw+g.padBot;}
   g.flare=Math.min(g.gap*.7,22);
-  G=g;svg.setAttribute('viewBox',`${g.vx||0} 0 ${W} ${g.H}`);svg.style.height=g.H+'px';
-  drawStatic();
+  G=g;svg.setAttribute('viewBox',`${g.vx||0} 0 ${g.VW||W} ${g.H}`);svg.style.height=g.H+'px';svg.style.width=g.scroll?g.VW+'px':'100%';
+  drawStatic();drawMini();LASTF='';
 }
 const pt=(u,v)=>G.vert?[G.x0+v,G.headL+u]:[G.headL+u,G.padT+G.bw-v];
 const P=(u,v)=>pt(u,v).map(n=>n.toFixed(1)).join(',');
@@ -563,9 +591,20 @@ function renderMarks(marks,extra={}){
     s+=`<g class="m">${c}</g>`;
   }
   gDyn.innerHTML=s;
-  if(!G.vert)RT.scrollTo=null;if(RT.scrollTo!=null){const f=RT.scrollTo;RT.scrollTo=null;const y=G.headL+along(f);const rect=svg.getBoundingClientRect();const abs=rect.top+scrollY+y*(rect.height/G.H);
-    const vis=abs>scrollY+140&&abs<scrollY+innerHeight-80;if(!vis)scrollTo({top:abs-innerHeight*.45,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  const F=extra.focus;if(F!=null){const k=S.tab+S.key+':'+F;if(k!==LASTF){const first=LASTF==='';LASTF=k;focusFret(F,first||RT.enter)}}RT.enter=false;
 }
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+function focusFret(f,jump){
+  if(G.scroll){const x=f<=2?0:G.headL+along(f)-nsc.clientWidth/2;nsc.scrollTo({left:Math.max(0,x),behavior:jump||calm()?'auto':'smooth'});syncMini()}
+  else if(G.vert&&!jump){const r=svg.getBoundingClientRect(),y=r.top+scrollY+(G.headL+along(f));if(y<scrollY+140||y>scrollY+innerHeight-90)scrollTo({top:y-innerHeight*.45,behavior:calm()?'auto':'smooth'})}
+}
+/* position strip under the scrolling neck: shows which part is in view, tap or drag to jump */
+function drawMini(){mini.hidden=!G.scroll;if(!G.scroll)return;const pc=x=>(x/G.VW*100).toFixed(2)+'%';
+  mini.innerHTML='<i class="win" id="miniW"></i>'+[3,5,7,9,12,15,17,19,21].map(f=>`<b style="left:${pc(G.headL+along(f))}">${f}</b>`).join('');syncMini()}
+function syncMini(){const w=document.getElementById('miniW');if(!w||!G.scroll)return;w.style.left=nsc.scrollLeft/G.VW*100+'%';w.style.width=nsc.clientWidth/G.VW*100+'%'}
+nsc.addEventListener('scroll',syncMini,{passive:true});
+{const go=e=>{const r=mini.getBoundingClientRect();nsc.scrollLeft=(e.clientX-r.left)/r.width*G.VW-nsc.clientWidth/2};
+ mini.addEventListener('pointerdown',e=>{mini.setPointerCapture(e.pointerId);go(e)});mini.addEventListener('pointermove',e=>{if(mini.hasPointerCapture(e.pointerId))go(e)})}
 let flT;function flashPc(p){let s='';for(const[s0,f]of positions())if(pcAt(s0,f)===p){const[x,y]=pt(along(f),across(s0));s+=`<circle class="flash" cx="${x}" cy="${y}" r="${rad(f)+5}" fill="none" stroke="var(--gold-hi)" stroke-width="2" stroke-dasharray="4 3"/>`}gCur.innerHTML=s;clearTimeout(flT);flT=setTimeout(()=>{if(!M.on)gCur.innerHTML=''},1700)}
 function* positions(maxF=NF){for(let s=0;s<6;s++)for(let f=0;f<=maxF;f++)yield[s,f]}
 
@@ -654,7 +693,7 @@ function viewScale(){
   for(const[s,f]of positions()){const p=pcAt(s,f),n=map.get(p);
     if(n){if(S.hidden.includes(n.lbl))continue;marks.push({s,f,kind:'main',col:colorOf(n.lbl),root:n.lbl==='1',text:labelOf(n,c)})}
     else if(S.chrom){const lbl=CHROM[mod(p-S.key,12)];marks.push({s,f,kind:'ghost',text:S.label==='name'?nameOfPc(p):S.label==='int'?INT_NAME[mod(p-S.key,12)]:fmt(lbl)})}}
-  renderMarks(marks);
+  renderMarks(marks,{focus:0});
 }
 
 function viewCaged(){
@@ -662,7 +701,7 @@ function viewCaged(){
   const sc=SC(minor?'minor':'major'),tL=keyL(sc),ns=setNames(scaleNotes(sc)),pent=scaleNotes(SC(minor?'minp':'majp'));const c=ctxFor(t,tL,sc);
   const chordT=chordTones(t,tL,minor?'m':'maj'),rootName=ns[0].name+(minor?'m':'');
   const map=new Map(ns.map(n=>[n.pc,n])),pmap=new Map(pent.map(n=>[n.pc,n])),cpc=new Map(chordT.map(n=>[n.pc,n]));
-  const marks=[],zones=[],lines=[];let info='',title='';
+  const marks=[],zones=[],lines=[];let info='',title='',focus=0;
   const ovMap=C.ov==='pent'?pmap:map;
   if(C.shape==='all'){
     let all=[];CORDER.forEach(L=>cagedInstances(L,t,minor).forEach(i=>all.push(i)));all.sort((a,b)=>a.win[0]-b.win[0]);
@@ -685,14 +724,14 @@ function viewCaged(){
     title=`${rootName} · ${C.shape} 指型`;
     info=`從第 <b>${lo}</b> 品開始，根音在${CAGED[C.shape].roots}。往高把位接 <b style="color:${CCOL[up]}">${up}</b>，往低把位接 <b style="color:${CCOL[dn]}">${dn}</b>。金色外圈是和弦按法。`;
     RT.cagedMemo=z.fr;
-    if(RT.scrollTo==='caged')RT.scrollTo=Math.round((z.win[0]+z.win[1])/2);
+    focus=Math.round((z.win[0]+z.win[1])/2);
   }
   panel.innerHTML=`<div class="headrow"><div class="grow"><span class="eyebrow">CAGED SYSTEM</span><span class="title">${title}</span></div>${C.shape!=='all'?`<button class="play" data-act="strumCaged" aria-label="彈奏">${PLAY}</button>`:''}</div>
   <div class="shapes">${CORDER.map(L=>`<button class="shape" data-act="cShape" data-v="${L}" ${pressed(C.shape===L)} style="--c:${CCOL[L]}">${L}</button>`).join('')}<button class="shape all" data-act="cShape" data-v="all" ${pressed(C.shape==='all')}>全部</button></div>
   <div class="row">${seg('cMinor',minor?1:0,[[0,'大調'],[1,'小調']])}${seg('cOv',C.ov,[['scale','音階'],['pent','五聲'],['none','只看和弦']])}</div>
   <p class="lead">${info}</p>${C.shape!=='all'?`<div class="row"><button class="ghostbtn" data-act="goPractice" data-v="caged">用節拍器練這個指型</button></div>`:''}`;
   panel2.innerHTML=`<div class="card"><h3>CAGED 是什麼</h3><p class="lead">C、A、G、E、D 五個開放和弦做成可移動的封閉和弦後，照 C→A→G→E→D 的順序接起來，剛好把指板切成五塊。每個和弦指型旁邊都有對應的大調和五聲音階指型，所以<b>和弦、音階、琶音用的是同一張地圖</b>。小調只要把 3 降成 ♭3。</p></div>`;
-  renderMarks(marks,{zones,lines});
+  renderMarks(marks,{zones,lines,focus});
 }
 
 function viewChord(){
@@ -712,8 +751,7 @@ function viewChord(){
   for(const[s,f]of positions()){const p=pcAt(s,f),n=map.get(p);if(!n)continue;const isV=inV.has(s+'-'+f);
     if(isV)marks.push({s,f,kind:'main',col:colorOf(n.lbl),root:n.lbl==='1',ring:true,text:labelOf(n,c)});
     else if(S.chord.all)marks.push({s,f,kind:'dim',col:colorOf(n.lbl),text:labelOf(n,c)})}
-  if(v&&RT.scrollTo==='v')RT.scrollTo=Math.round(avgF(v.fr));
-  renderMarks(marks,{lines:pts.length?[{pts}]:[],mutes});
+  renderMarks(marks,{lines:pts.length?[{pts}]:[],mutes,focus:v?Math.round(avgF(v.fr)):0});
 }
 
 const curDia=()=>buildDiatonic(SC(S.dia.mode),S.key,keyL(SC(S.dia.mode)),S.dia.sev);
@@ -743,7 +781,7 @@ function viewDia(){
   for(const[s,f]of positions()){const pc=pcAt(s,f),kn=nmap.get(pc)||{pc,lbl:CHROM[mod(pc-S.key,12)]};
     if(tmap.has(pc)){const isV=inV.has(s+'-'+f);marks.push({s,f,kind:isV?'main':'dim',col:colorOf(kn.lbl),root:pc===ch.root.pc&&isV,ring:isV,text:labelOf(kn,c),small:!isV})}
     else if(S.dia.scale&&nmap.has(pc))marks.push({s,f,kind:'ghost',text:labelOf(kn,c)})}
-  renderMarks(marks,{lines:pts.length?[{pts}]:[],mutes});
+  renderMarks(marks,{lines:pts.length?[{pts}]:[],mutes,focus:v?Math.round(avgF(v.fr)):0});
 }
 
 function viewLearn(){
@@ -796,7 +834,7 @@ function viewLearn(){
    <li><a href="https://musictheory.pugetsound.edu/mt21c/RomanNumeralsOfDiatonicSeventhChords.html" target="_blank" rel="noopener">Puget Sound – Diatonic Seventh Chords</a></li>
    <li><a href="https://flypaper.soundfly.com/play/the-basics-of-the-dorian-mode-for-guitar/" target="_blank" rel="noopener">Soundfly – The Dorian Mode</a></li>
    <li><a href="https://hubguitar.com/zh_han/fretboard/caged-guitar-chords-system" target="_blank" rel="noopener">Hub Guitar（中文）– CAGED</a></li></ul></div></div>`;
-  const marks=[],lines=[],kd=S.learn;let txt='';const map=new Map(ns.map(n=>[n.pc,n]));
+  const marks=[],lines=[],kd=S.learn;let txt='',focus=0;const map=new Map(ns.map(n=>[n.pc,n]));
   if(kd==='naturals'){const cm=new Map(scaleNotes(SC('major'),0,0).map(n=>[n.pc,n]));for(const[s,f]of positions()){const n=cm.get(pcAt(s,f));if(n)marks.push({s,f,kind:'main',col:colorOf(n.lbl),root:n.lbl==='1',text:n.name})}
     txt='所有自然音（鋼琴白鍵）。E–F、B–C 中間沒有空格，第 12 品之後整個重複。';}
   else if(kd==='octaves'){const r=mod(t-4,12);for(const[s,f]of positions())if(pcAt(s,f)===t)marks.push({s,f,kind:'main',root:true,text:ns[0].name});
@@ -808,11 +846,11 @@ function viewLearn(){
     txt='每條弦的第 5 品等於下一條弦的空弦，只有 G 弦是第 4 品。';}
   else if(kd==='intervals'){let r=mod(t-9,12);if(r<2)r+=12;
     for(let s=1;s<=3;s++)for(let f=r-2;f<=r+4;f++){if(f<0)continue;const semi=TUNING[s]+f-(TUNING[1]+r);if(semi<0||semi>12)continue;marks.push({s,f,kind:semi===0?'main':'dim',root:semi===0,col:semi===0?null:colorOf(CHROM[semi%12]),text:semi===12?'8va':INT_NAME[semi]})}
-    RT.scrollTo=r;txt=`以第 5 弦第 ${r} 品的 ${ns[0].name} 為根音，一個八度內的所有音程。M3 在下一弦往回 1 格，P5 在下一弦往前 2 格。`;}
+    focus=r;txt=`以第 5 弦第 ${r} 品的 ${ns[0].name} 為根音，一個八度內的所有音程。M3 在下一弦往回 1 格，P5 在下一弦往前 2 格。`;}
   else{for(const[s,f]of positions()){const n=map.get(pcAt(s,f));if(n&&['1','3','5'].includes(n.lbl))marks.push({s,f,kind:'main',col:colorOf(n.lbl),root:n.lbl==='1',text:labelOf(n,c)})}
     txt=`${ns[0].name} 大三和弦的 1・3・5 遍布整個指板，CAGED 指型和轉位都從這張圖切出來。`;}
   document.getElementById('demoText').textContent=txt;
-  renderMarks(marks,{lines});
+  renderMarks(marks,{lines,focus});
 }
 
 /* ================= practice: exercise library ================= */
@@ -1010,7 +1048,8 @@ function drawTab(pg){const box=el$('tab');if(!box)return;const W=Math.max(280,bo
     else{const k=tight?.75:1,down=n.art===''||o.g%2===0;s+=`<path transform="translate(${x} ${py}) scale(${k})" d="${down?'M-4 4V-4H4V4':'M-4 -4L0 4L4 -4'}" fill="none" stroke="#8d8473" stroke-width="1.6"/>`}});
   box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="height:${H}px" role="img" aria-label="TAB 譜">${s}</svg>`}
 function focusDrill(){const t=el$('drillTop');if(!t)return;const top=t.getBoundingClientRect().top,bot=neckEl.getBoundingClientRect().bottom;
-  if(bot>innerHeight-150)scrollTo({top:scrollY+top-72,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  const hd=document.querySelector('header.top'),hh=getComputedStyle(hd).position==='sticky'?hd.offsetHeight:0;
+  if(bot>dock.getBoundingClientRect().top||top<hh)scrollTo({top:scrollY+top-hh-8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 
 /* ---------- practice log ---------- */
 const dayKey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -1110,10 +1149,10 @@ function viewTest(ex){
   ${m==='int'?'':`<div class="row">`}${m!=='int'?`<button class="pill" data-act="sheet" data-v="scale">${ns[0].name} ${sc.zh}<small>更換</small></button>`:''}${set?`<button class="pill" data-act="sheet" data-v="quiz">${set}<small>設定</small></button>`:''}${m==='int'?'':'</div>'}
   ${body}${crop?'':ans}`;
   panel2.innerHTML=`${crop?ans:''}<div class="card"><h3>練習建議</h3><p class="lead">${m==='ear'?'先哼出主音 1，再從 1 一階一階唱到你聽到的音，數一數經過幾個。熟了以後會直接聽出 5 的穩定和 7 的緊張。':m==='int'?'先記三個最常用的形狀：完全五度、大三度、小三度。跨過 B 弦時，形狀都要往高多移 1 格。':'每天 5 分鐘就好。先在 0–5 品練熟再擴大範圍。換調後級數的位置跟著移動，形狀不變。'}</p></div>`;
-  renderMarks(marks,{crop,zones:m==='find'&&!crop?[{win:[0,Q.range],letter:'練',col:'#5c4b22'}]:null});
+  renderMarks(marks,{crop,zones:m==='find'&&!crop?[{win:[0,Q.range],letter:'練',col:'#5c4b22'}]:null,focus:q&&q.f!=null?q.f:0});
 }
 function newQ(){const ns=scaleNotes(SC(S.scale)),map=new Map(ns.map(n=>[n.pc,n]));const pool=[...positions(S.quiz.range)].filter(([s,f])=>map.has(pcAt(s,f)));
-  let p;do{p=pool[Math.floor(Math.random()*pool.length)]}while(RT.q&&pool.length>1&&p[0]===RT.q.s&&p[1]===RT.q.f);RT.q={s:p[0],f:p[1],n:map.get(pcAt(p[0],p[1])),res:null};if(S.quiz.range===22)RT.scrollTo=p[1]}
+  let p;do{p=pool[Math.floor(Math.random()*pool.length)]}while(RT.q&&pool.length>1&&p[0]===RT.q.s&&p[1]===RT.q.f);RT.q={s:p[0],f:p[1],n:map.get(pcAt(p[0],p[1])),res:null};}
 function newFind(){const ns=scaleNotes(SC(S.scale));let n;do{n=ns[Math.floor(Math.random()*ns.length)]}while(RT.find&&ns.length>1&&n.pc===RT.find.n.pc);
   const total=[...positions(S.quiz.range)].filter(([s,f])=>pcAt(s,f)===n.pc).length;RT.find={n,found:new Set(),wrong:[],total,done:false,reveal:false}}
 function nextQ(){const m=S.quiz.mode;if(m==='int')newInt();else if(m==='ear')newEar();else newQ()}
@@ -1154,6 +1193,7 @@ const SHEETS={
   display(){
     const sw=(id,on,t,d)=>`<label class="set"><span class="tx"><b>${t}</b><span>${d}</span></span><span class="sw"><input type="checkbox" data-tog="${id}" ${on?'checked':''}><i></i></span></label>`;
     return `<h4>顯示設定</h4><h5>指板上的標示</h5>${seg('label',S.label,[['deg','級數 1 2 3'],['name','音名 C D E'],['int','音程 R M3']])}
+    <h5>指板方向（手機）</h5>${seg('vert',S.vert?1:0,[[0,'橫向，左右滑'],[1,'直向，上下捲']])}
     <h5>選項</h5>${sw('parent',S.parent,'首調簡譜','小調和調式以關係大調為 1，例如 A 小調的主音標成 6')}${sw('chrom',S.chrom,'顯示非音階音','音階頁同時顯示其餘半音')}
     ${sw('dOpen',S.dia.open,'優先用開放和弦','順階和和弦進行盡量用開放和弦按法')}${sw('dScale',S.dia.scale,'順階頁顯示音階音','和弦以外的音階音用淡色顯示')}${sw('sound',S.sound,'聲音','點指板和彈奏和弦時發出聲音')}
     <div class="row" style="margin-top:16px"><button class="ghostbtn" data-act="replayIntro">重看開場動畫</button></div>`;
@@ -1212,14 +1252,15 @@ document.addEventListener('click',e=>{
     case 'pickScale':S.scale=v;S.hidden=[];resetTest();closeSheet();re=true;break;
     case 'pickChord':S.chord.type=v;S.chord.v=0;closeSheet();break;
     case 'pickProg':S.dia.prog=v;closeSheet();re=true;if(RT.play){update();startPlay();return}break;
-    case 'tab':if(S.tab!==v){if(S.tab==='quiz')resetTest();S.tab=v;stopAll();scrollTo(0,0)}break;
+    case 'tab':if(S.tab!==v){if(S.tab==='quiz')resetTest();S.tab=v;RT.enter=true;stopAll();scrollTo(0,0)}break;
     case 'label':S.label=v;break;
+    case 'vert':S.vert=v==='1';layout();break;
     case 'hide':{const i=S.hidden.indexOf(v);i<0?S.hidden.push(v):S.hidden.splice(i,1);break}
     case 'cMinor':S.caged.minor=v==='1';break;
-    case 'cShape':S.caged.shape=v;RT.scrollTo='caged';break;
+    case 'cShape':S.caged.shape=v;break;
     case 'cOv':S.caged.ov=v;break;
     case 'strumCaged':if(RT.cagedMemo)strum(RT.cagedMemo);return;
-    case 'chStep':{const vs=voicingsFor(S.key,S.chord.type);S.chord.v=mod(S.chord.v+(+v),vs.length);RT.scrollTo='v';if(vs[S.chord.v])strum(vs[S.chord.v].fr);break}
+    case 'chStep':{const vs=voicingsFor(S.key,S.chord.type);S.chord.v=mod(S.chord.v+(+v),vs.length);if(vs[S.chord.v])strum(vs[S.chord.v].fr);break}
     case 'strumV':{const vs=voicingsFor(S.key,S.chord.type);if(vs[S.chord.v])strum(vs[S.chord.v].fr)}return;
     case 'chAll':S.chord.all=v==='1';break;
     case 'dMode':S.dia.mode=v;break;
